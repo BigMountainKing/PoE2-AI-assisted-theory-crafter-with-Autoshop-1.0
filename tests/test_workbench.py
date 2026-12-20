@@ -118,6 +118,7 @@ class WorkbenchTest(unittest.TestCase):
                         conn.close()
                 self.assertEqual(request("/api/builds"),(200,b'[]'))
                 self.assertEqual(request("/api/build",b"{}")[0],403)
+                self.assertEqual(request("/api/build",b"x"*65536,Origin="https://foreign.invalid")[0],403)
                 self.assertEqual(request("/api/build",b"{}",Origin=server.URL)[0],400)
                 self.assertEqual(request("/api/status",Host="foreign.invalid")[0],403)
                 self.assertEqual(request("/work/secret.xml")[0],404)

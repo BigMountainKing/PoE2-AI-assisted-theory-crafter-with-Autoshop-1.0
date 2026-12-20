@@ -17,6 +17,7 @@ FILES={('/' if name=='index.html' else '/'+name):HERE/name for name in
        ('index.html','main.js','style.css','shop.js','sim.js','campaign.html')}
 FILES['/Campaign-Rewards.md']=HERE.parent/'Campaign-Rewards.md'
 lock=threading.Lock()
+MAX_BODY_BYTES=1_200_000
 
 class Handler(BaseHTTPRequestHandler):
     def send(self,body,kind='application/json',status=200):
@@ -47,10 +48,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if (self.headers.get('Host')!=URL[7:] or self.headers.get('Origin')!=URL or
             self.headers.get_content_type()!='application/json'):
-            return self.send_error(403)
+            self.send_error(403)
+            # Unread POST bytes can reset the connection on Windows and hide
+            # the 403. Discard only a bounded body, without parsing it.
+            try:
+                length=int(self.headers.get('Content-Length',0))
+                if 0 < length < MAX_BODY_BYTES:
+                    self.connection.settimeout(1)
+                    self.rfile.read(length)
+            except (OSError, ValueError):
+                pass
+            return
         try:
             length=int(self.headers.get('Content-Length',0))
-            if not 0<length<1200000:raise ValueError('Invalid request size')
+            if not 0<length<MAX_BODY_BYTES:raise ValueError('Invalid request size')
             data=json.loads(self.rfile.read(length))
             if not isinstance(data,dict):raise ValueError('Expected a JSON object')
             with lock:
