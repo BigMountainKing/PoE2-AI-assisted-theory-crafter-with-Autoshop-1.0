@@ -1,0 +1,470 @@
+[
+  {
+    "name": "Astramentis",
+    "base_type": "Stellar Amulet",
+    "item_class": "Amulets",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%"
+    ],
+    "requirements": [
+      "Requires: Level 24"
+    ],
+    "modifiers": [
+      {
+        "type": "implicit",
+        "text": "+(5—7) to all Attributes"
+      },
+      {
+        "type": "explicit",
+        "text": "+(50—100) to all Attributes"
+      },
+      {
+        "type": "explicit",
+        "text": "-4 Physical Damage taken from Attack Hits"
+      }
+    ],
+    "slug": "Astramentis",
+    "source": "https://poe2db.tw/us/Astramentis",
+    "retrieved_at": "2026-12-11T16:18:50+00:00"
+  },
+  {
+    "name": "Chaos Orb",
+    "base_type": "Chaos Orb",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Removes a random modifier and augments a Rare item with a new random modifier"
+      }
+    ],
+    "slug": "Chaos_Orb",
+    "source": "https://poe2db.tw/us/Chaos_Orb",
+    "retrieved_at": "2026-12-11T16:18:50+00:00"
+  },
+  {
+    "name": "Crude Bow",
+    "base_type": "Crude Bow",
+    "item_class": "Bows",
+    "rarity": "Normal",
+    "properties": [
+      "Physical Damage: 6-9",
+      "Critical Hit Chance: 5%",
+      "Attacks per Second: 1.2"
+    ],
+    "requirements": [],
+    "modifiers": [],
+    "slug": "Crude_Bow",
+    "source": "https://poe2db.tw/us/Crude_Bow",
+    "retrieved_at": "2026-12-11T16:18:50+00:00"
+  },
+  {
+    "name": "Death's Harp",
+    "base_type": "Dualstring Bow",
+    "item_class": "Bows",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%",
+      "Physical Damage: 19-35",
+      "Critical Hit Chance: 5%",
+      "Attacks per Second: 1.15"
+    ],
+    "requirements": [
+      "Requires: Level 28, 52 Dex"
+    ],
+    "modifiers": [
+      {
+        "type": "implicit",
+        "text": "Bow Attacks have +50% Surpassing chance to fire an additional Projectile"
+      },
+      {
+        "type": "explicit",
+        "text": "+(20—25)% to Critical Damage Bonus"
+      },
+      {
+        "type": "explicit",
+        "text": "Gain (20—30) Life per enemy killed"
+      },
+      {
+        "type": "explicit",
+        "text": "Gain (12—18) Mana per enemy killed"
+      },
+      {
+        "type": "explicit",
+        "text": "Bow Attacks have +(250—330)% Surpassing chance to fire an additional Projectile"
+      }
+    ],
+    "slug": "Deaths_Harp",
+    "source": "https://poe2db.tw/us/Deaths_Harp",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Divine Orb",
+    "base_type": "Divine Orb",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 10"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Randomises the numeric values of modifiers on an item"
+      }
+    ],
+    "slug": "Divine_Orb",
+    "source": "https://poe2db.tw/us/Divine_Orb",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Dualstring Bow",
+    "base_type": "Dualstring Bow",
+    "item_class": "Bows",
+    "rarity": "Normal",
+    "properties": [
+      "Physical Damage: 19-35",
+      "Critical Hit Chance: 5%",
+      "Attacks per Second: 1.15"
+    ],
+    "requirements": [
+      "Requires: Level 28, 52 Dex"
+    ],
+    "modifiers": [
+      {
+        "type": "implicit",
+        "text": "Bow Attacks have +50% Surpassing chance to fire an additional Projectile"
+      }
+    ],
+    "slug": "Dualstring_Bow",
+    "source": "https://poe2db.tw/us/Dualstring_Bow",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Exalted Orb",
+    "base_type": "Exalted Orb",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Augments a Rare item with a new random modifier"
+      }
+    ],
+    "slug": "Exalted_Orb",
+    "source": "https://poe2db.tw/us/Exalted_Orb",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Goldrim",
+    "base_type": "Felt Cap",
+    "item_class": "Helmets",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%",
+      "Evasion Rating: (105-129)"
+    ],
+    "requirements": [
+      "Requires: Level 10, 17 Dex"
+    ],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "+(30—50) to Evasion Rating"
+      },
+      {
+        "type": "explicit",
+        "text": "10% increased Rarity of Items found"
+      },
+      {
+        "type": "explicit",
+        "text": "+(25—35)% to all Elemental Resistances"
+      }
+    ],
+    "slug": "Goldrim",
+    "source": "https://poe2db.tw/us/Goldrim",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Headhunter",
+    "base_type": "Heavy Belt",
+    "item_class": "Belts",
+    "rarity": "Unique",
+    "properties": [],
+    "requirements": [
+      "Requires: Level 50"
+    ],
+    "modifiers": [
+      {
+        "type": "implicit",
+        "text": "Has (1—3) Charm Slots"
+      },
+      {
+        "type": "implicit",
+        "text": "(20—30)% increased Stun Threshold"
+      },
+      {
+        "type": "explicit",
+        "text": "+(40—60) to maximum Life"
+      },
+      {
+        "type": "explicit",
+        "text": "+(10—20) to Strength"
+      },
+      {
+        "type": "explicit",
+        "text": "+(10—20) to Dexterity"
+      },
+      {
+        "type": "explicit",
+        "text": "When you kill a Rare monster, you gain its Modifiers for 60 seconds"
+      }
+    ],
+    "slug": "Headhunter",
+    "source": "https://poe2db.tw/us/Headhunter",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Ingenuity",
+    "base_type": "Utility Belt",
+    "item_class": "Belts",
+    "rarity": "Unique",
+    "properties": [],
+    "requirements": [
+      "Requires: Level 55"
+    ],
+    "modifiers": [
+      {
+        "type": "implicit",
+        "text": "Has (1—3) Charm Slots"
+      },
+      {
+        "type": "implicit",
+        "text": "20% of Flask Recovery applied Instantly"
+      },
+      {
+        "type": "explicit",
+        "text": "(-20—20)% reduced Charm Charges gained"
+      },
+      {
+        "type": "explicit",
+        "text": "(-10—10)% reduced Charm Charges used"
+      },
+      {
+        "type": "explicit",
+        "text": "(20—30)% increased bonuses gained from left Equipped Ring"
+      },
+      {
+        "type": "explicit",
+        "text": "(20—30)% increased bonuses gained from right Equipped Ring"
+      }
+    ],
+    "slug": "Ingenuity",
+    "source": "https://poe2db.tw/us/Ingenuity",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Orb of Alchemy",
+    "base_type": "Orb of Alchemy",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Upgrades a Normal or Magic item to a Rare item with 4 random modifiers"
+      }
+    ],
+    "slug": "Orb_of_Alchemy",
+    "source": "https://poe2db.tw/us/Orb_of_Alchemy",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Orb of Annulment",
+    "base_type": "Orb of Annulment",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Removes a random modifier from an item"
+      }
+    ],
+    "slug": "Orb_of_Annulment",
+    "source": "https://poe2db.tw/us/Orb_of_Annulment",
+    "retrieved_at": "2026-12-11T16:18:51+00:00"
+  },
+  {
+    "name": "Orb of Augmentation",
+    "base_type": "Orb of Augmentation",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 30"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Augments a Magic item with a new random modifier"
+      }
+    ],
+    "slug": "Orb_of_Augmentation",
+    "source": "https://poe2db.tw/us/Orb_of_Augmentation",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Orb of Transmutation",
+    "base_type": "Orb of Transmutation",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 40"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Upgrades a Normal item to a Magic item with 1 modifier"
+      }
+    ],
+    "slug": "Orb_of_Transmutation",
+    "source": "https://poe2db.tw/us/Orb_of_Transmutation",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Quill Rain",
+    "base_type": "Shortbow",
+    "item_class": "Ezomyte Bows",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%",
+      "Physical Damage: 7-14",
+      "Critical Hit Chance: 5%",
+      "Attacks per Second: 2.5"
+    ],
+    "requirements": [
+      "Requires: Level 5, 12 Dex"
+    ],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "100% increased Attack Speed"
+      },
+      {
+        "type": "explicit",
+        "text": "+(10—20) to Dexterity"
+      },
+      {
+        "type": "explicit",
+        "text": "(50—100)% increased Arrow Speed"
+      },
+      {
+        "type": "explicit",
+        "text": "40% less Attack Damage"
+      }
+    ],
+    "slug": "Quill_Rain",
+    "source": "https://poe2db.tw/us/Quill_Rain",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Regal Orb",
+    "base_type": "Regal Orb",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Upgrades a Magic item to a Rare item, adding 1 modifier"
+      }
+    ],
+    "slug": "Regal_Orb",
+    "source": "https://poe2db.tw/us/Regal_Orb",
+    "retrieved_at": "2026-12-11T16:18:53+00:00"
+  },
+  {
+    "name": "Tabula Rasa",
+    "base_type": "Garment",
+    "item_class": "Body Armours",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%"
+    ],
+    "requirements": [
+      "Requires: Level 1"
+    ],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Has 6 Jewel Sockets (Hidden)"
+      }
+    ],
+    "slug": "Tabula_Rasa",
+    "source": "https://poe2db.tw/us/Tabula_Rasa",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Vaal Orb",
+    "base_type": "Vaal Orb",
+    "item_class": "Stackable Currency",
+    "rarity": "Currency",
+    "properties": [
+      "Stack Size: 1 / 20"
+    ],
+    "requirements": [],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "Modifies an item unpredictably and Corrupts it"
+      }
+    ],
+    "slug": "Vaal_Orb",
+    "source": "https://poe2db.tw/us/Vaal_Orb",
+    "retrieved_at": "2026-12-11T16:18:52+00:00"
+  },
+  {
+    "name": "Widowhail",
+    "base_type": "Crude Bow",
+    "item_class": "Bows",
+    "rarity": "Unique",
+    "properties": [
+      "Quality: +20%",
+      "Physical Damage: 6-9",
+      "Critical Hit Chance: 5%",
+      "Attacks per Second: 1.2"
+    ],
+    "requirements": [
+      "Requires: Level 1"
+    ],
+    "modifiers": [
+      {
+        "type": "explicit",
+        "text": "(150—250)% increased bonuses gained from Equipped Quiver"
+      }
+    ],
+    "slug": "Widowhail",
+    "source": "https://poe2db.tw/us/Widowhail",
+    "retrieved_at": "2026-12-11T16:18:53+00:00"
+  }
+]

@@ -1,0 +1,5 @@
+[
+  {"id":"life-40","raw":"Rarity: MAGIC\nIron Ring\nItem Level: 30\nImplicits: 0\n+40 to maximum Life"},
+  {"id":"life-10","raw":"Rarity: MAGIC\nIron Ring\nItem Level: 10\nImplicits: 0\n+10 to maximum Life"},
+  {"id":"too-high","raw":"Rarity: MAGIC\nIron Ring\nItem Level: 80\nLevelReq: 70\nImplicits: 0\n+80 to maximum Life"}
+]

@@ -1,0 +1,381 @@
+{
+  "stages": [
+    {
+      "title": "Early maps · Keep the Ember loop",
+      "focus": "Farm low-tier Waystones with the campaign setup and fill out Energy Shield. Use Ember as your primary damage while Firestorm and its supports catch up.",
+      "clear": "Place Orb of Storms where you can cast safely. Cast inside it to spend its charges, wait for the Lightning Infusion, then send a short Ember Fusillade and move. Add Living Bomb to a tough pack and burst the marked target. Patch 1.0 automatically collects the elemental remnants from all three generators.",
+      "boss": "Place Frost Bomb where the boss will stay and self-cast Elemental Weakness if you need range. Follow with Orb of Storms and Ember volleys. Add a Fire-infused Firestorm when the boss stops moving, using Living Bomb to make Fire Infusions before Elemental Equilibrium. Mana Tempest is an optional damage window when you can stay inside.",
+      "gems": "Ember Fusillade → Compressed Duration I/II → Controlled Destruction → Rising Tempest. Orb of Storms → Unleash or Lightning Attunement. Firestorm → Unleash → Rising Tempest as sockets allow. Frost Bomb → Potent Exposure and optionally Spell Cascade. Keep Convalescence active if you have the 30 Spirit and enough ES to benefit.",
+      "tree": "Keep the campaign cast speed, spell/elemental damage and ES path. After Tempest Caller and Multiplying Squalls, spend your third trial's points on Refracted Infusion through its Remnant Range small node from the ascendancy start.",
+      "gear": "A +2–3 all Spell Skills rare staff or wand is a workable target. Add increased spell damage and cast speed. Aim for 20% or better movement on boots, two local ES prefixes on large armour slots and elemental resistances capped on the character sheet in maps.",
+      "gate": "Move up when you can sustain a full Ember volley plus debuffs, recover ES between packs or with Convalescence and clear rares without running dry. Add chaos resistance after repairing elemental gaps."
+    },
+    {
+      "title": "Boss transition · Build the Firestorm window",
+      "focus": "Keep your ES shell. Refracted Infusion turns the three generators into a reliable way to prepare mixed infusions for Firestorm. Keep Ember on a full set of supports for moving targets.",
+      "clear": "Orb of Storms into a short Lightning-infused Fusillade remains the reliable cheap loop. If using Explosive Transmutation, unlock its skill, equip enough Runic Ward and budget 30 Spirit. Add Living Bomb to a dense or durable pack for its seed explosion and automatic remnant collection. Keep the original Orb loop if the Ward or Spirit setup is incomplete.",
+      "boss": "Wait for a predictable stop or stagger. Lay Frost Bomb for exposure and its delayed infusion, mark with Living Bomb, and use Orb of Storms with casts inside it to generate Lightning. Land Elemental Weakness before bursting. Start Firestorm with at least one Fire Infusion and two Unleash seals. Build toward three Fire stocks and ideally three of each colour for a fully loaded cast and both repeats. Spend Lightning on Ember after placing the storms if stocks are scarce.",
+      "gems": "Firestorm → Unleash → Rising Tempest → Deliberation → Considered Casting is the ES reference. Use Efficiency II in a damage socket if cost blocks the rotation, or a compatible cast-speed support if the long cast misses windows. Ember → Compressed Duration II, Rapid Casting II, Rising Tempest, Fire Mastery. Frost Bomb → Potent Exposure, then Spell Cascade or Short Fuse if faster detonation matters more than exposure ramp.",
+      "tree": "Finish Refracted Infusion if you are missing your third trial. Take Storm’s Recollection with your fourth trial through its separate Remnant Range branch. It lets remnants reappear once after three seconds. Keep ES nodes and recharge recovery. The ES reference leaves Elemental Equilibrium unallocated so Orb yields Lightning directly.",
+      "gear": "Seek a high-level rare Voltaic Staff with +4 all Spell Skills, spell damage, cast speed and an extra-damage prefix, or a wand/focus pair with similar combined levels. Add a mana/regen ring if casting Firestorm drains your whole pool. Use a 25–35% movement rare boot and a utility charm for the ailment that interrupts your cast sequence.",
+      "gate": "Test on a stationary map boss. You should complete one fully sealed Firestorm cast with Fire Infusion, have mana for the following Ember volley and survive after the boss starts moving. Fix recovery or cast time if these fail before buying burst damage."
+    },
+    {
+      "title": "Late endgame · Firestorm burst and mobile fallback",
+      "focus": "Build around the boss's actual damage windows. A fully stocked Firestorm is the stationary burst option. Keep an ES version as a complete endgame build, or trial mana stacking once you can afford the recovery and Spirit.",
+      "clear": "Keep Orb → infused Ember for the all-spell version. On the fire-level wand variant, allocate Elemental Equilibrium so a detonated Living Bomb grants Lightning Infusion. Mark a pack, pop the seed with Ember, then spend its Lightning Infusion on the next volley. Run Explosive Transmutation if you have its Ward and Spirit; keep Orb available when seeds take too long.",
+      "boss": "With Elemental Equilibrium, Frost Bomb yields Fire, Orb of Storms yields Cold, and Living Bomb yields Lightning. Without it, the same generators yield Cold, Lightning and Fire respectively. Refracted Infusion adds a different colour on each collection. Wait for two Unleash seals and preferably 3 Fire / 3 Cold / 3 Lightning. Refresh exposure and curse before placing the cast and its two repeats on the boss's next stationary spot. Prioritize Fire if the window opens early. Against moving or phasing bosses, including Arbiter of Divinity, cast Frost Bomb and curse from range, fire short Ember volleys while repositioning and save Firestorm for a committed animation.",
+      "gems": "ES boss package → Firestorm + Unleash, Rising Tempest, Deliberation, Considered Casting or Efficiency II. Optional life-cost mana stack reference → Firestorm + Unleash, Lifetap, Efficiency II, Deliberation, Zenith II. Its Ember uses Atalui's Bloodletting, Efficiency II, Zenith II, Considered Casting and Fire Mastery. Test life cost and boss leech before copying those links. Manual Elemental Weakness is useful for distant bosses. Use Mana Tempest only in safe windows on the compatible mana-cost setup.",
+      "tree": "Keep Tempest Caller → Multiplying Squalls, with Refracted Infusion and Storm’s Recollection on two separate branches. Stay on ES if bosses empty your mana or life on the experimental branch. The optional mana defense pairs Eldritch Battery (ES into mana and doubled mana costs) with Mind Over Matter (mana before life and 50% less mana recovery). Test in a lower map before committing.",
+      "gear": "ES route → spell-level staff or wand/focus, high-ES rares, life and capped resists. Mana route → fire-level wand, ES/mana gear, high-flat-mana and regen jewellery and The Covenant only if spell leech covers costs. Archmage costs 100 base Spirit and raises spell costs. A high-Spirit Stoic Sceptre can pay for it, but costs your focus. If that swap loses recovery, cap or skill uptime, keep ES or test the mana setup without Archmage.",
+      "gate": "Attempt higher bosses once your flask-independent casting window and movement both work on a lower boss. Test the opener at full resources, then repeat it after a dodge phase. Avoid relying on on-kill recovery, perfect storm uptime or shock values you cannot actually inflict."
+    }
+  ],
+  "slots": {
+    "Main hand / staff": [
+      {
+        "name": "Magic or rare caster wand",
+        "note": "Buy or pick up a wand with +1 to Level of all Fire Spell Skills or +1 to Level of all Spell Skills. Take spell damage or cast speed as a second line. Fire levels suit early Ember or Living Bomb, while all-spell levels also raise Orb and Frost Bomb.",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "name": "Rare Voltaic Staff",
+        "note": "First-map target +2–3 all Spell Skills, spell damage and cast speed. A +4 staff with high spell damage, extra elemental damage and cast speed is a strong Firestorm upgrade. The two bundled staffs modeled 6,036 and 11,995 Firestorm average hit in the same ES setup, while displayed cost rose from 362 to 435.",
+        "from": 4,
+        "to": 9
+      },
+      {
+        "name": "Rare Siphoning Wand",
+        "note": "Trade for +4 to Level of all Fire Spell Skills with spell damage and cast speed. Consider extra Fire damage and Hedgewitch Assandra's Rune of Wisdom if affordable. Prefer all-spell levels if Orb remains a meaningful source of damage and exposure uptime depends on Frost Bomb levels.",
+        "from": 7,
+        "to": 9
+      },
+      {
+        "name": "Chiming Staff weapon swap",
+        "note": "Level 25 base grants Sigil of Power. Use it for a stationary mana-spending window if the swaps are comfortable. Sigil gains stages through mana actually spent, so life-cost casting does not build it.",
+        "from": 3,
+        "to": 9
+      }
+    ],
+    "Off hand": [
+      {
+        "name": "Magic or rare Focus",
+        "note": "Use with a wand. Grab a focus with local Energy Shield and spell damage or mana. Dual-resistance or an attribute roll can make a cheaper focus more valuable than a pure damage upgrade.",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "Rare Tasalian Focus",
+        "note": "Look for strong ES, +1 all Spell Skills, cast speed or spell damage and a missing resistance. A damage option for wand setups that already meet Spirit needs.",
+        "from": 6,
+        "to": 9
+      },
+      {
+        "name": "Rare Stoic Sceptre",
+        "note": "Use only if the extra Spirit enables your intended reservations. Look for increased Spirit, flat mana, mana regeneration and manageable attribute requirements. The Archmage snapshot uses a 184-Spirit Stoic Sceptre.",
+        "from": 8,
+        "to": 9
+      },
+      {
+        "name": "Two-handed staff",
+        "note": "A staff fills both hands. Compare your complete staff to your complete wand plus focus, including skill levels, defense and mana recovery.",
+        "from": 1,
+        "to": 9
+      }
+    ],
+    "Helmet": [
+      {
+        "name": "Life and resistance helmet",
+        "note": "Take max life and one or two elemental resistances on a level-appropriate base. Prefer local ES once you have points behind recharge and more ES pieces.",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "name": "Goldrim",
+        "note": "All-elemental-resistance bridge when several elements are low. Replace it with a high-ES rare once the rest of your gear can cover the resists.",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "Rare Skycrown or Kamasan Tiara",
+        "note": "Seek flat and increased local ES, then two resistances. Mana route can also use flat mana and Intelligence. Idol of Eeshta is an optional cost-efficiency augment when available.",
+        "from": 5,
+        "to": 9
+      }
+    ],
+    "Body Armour": [
+      {
+        "name": "Rare ES robe",
+        "note": "Wear a magic or rare robe with flat ES and life early. For maps seek flat plus % local ES and resistances. Spirit pays for persistent skills when you reach a reservation breakpoint.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Rare Vile Robe",
+        "note": "Reference ES upgrade. Look for two strong local ES rolls and at least two useful suffixes such as resistances. Greater Iron Runes can improve the local defense if resistances are sorted.",
+        "from": 6,
+        "to": 9
+      },
+      {
+        "name": "The Covenant · Altar Robe",
+        "note": "Spell-life-leech option for the life-cost variant. Read the exact item. Ordinary versions add life cost, while a Cultivated modifier can replace that line with life-cost efficiency. Confirm single-target leech and life costs before using Atalui's Bloodletting or Lifetap across the build.",
+        "from": 8,
+        "to": 9
+      }
+    ],
+    "Gloves": [
+      {
+        "name": "Rare ES gloves",
+        "note": "Early upgrade is one of life, local ES or a missing resistance. For maps look for flat and % local ES with resistance or the Strength/Dexterity required by your supports.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Candlemaker · Sombre Gloves",
+        "note": "Optional fire-weighted bridge if survivability is already stable. The 1.0 rework adds 30–50% increased Fire Damage and a granted Incinerate skill. Rare gloves with ES and resists remain the general-purpose choice.",
+        "from": 3,
+        "to": 7
+      },
+      {
+        "name": "Rare Runeforged Sirenscale Gloves",
+        "note": "Useful if you are budgeting Runic Ward for Explosive Transmutation. Seek local ES, mana and resistances. Fenumus' Rune of Spinning adds cast speed in the reference gloves.",
+        "from": 7,
+        "to": 9
+      }
+    ],
+    "Boots": [
+      {
+        "name": "Rare movement-speed boots",
+        "note": "Wear any 10–20% movement boots early. Add life and a resistance. Buy 20–25% with local ES when moving into maps.",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "Rare Sekhema Sandals",
+        "note": "Target 30–35% movement, flat and/or % ES plus two useful resists. Flat mana suits the mana branch. Farrul's Rune of the Chase is a later movement upgrade on a compatible item.",
+        "from": 6,
+        "to": 9
+      }
+    ],
+    "Amulet": [
+      {
+        "name": "Lunar or Solar Amulet",
+        "note": "Use Lunar for Energy Shield or Solar for Spirit if the implicit turns on a skill you need. Seek life or ES and a missing resistance or attribute first.",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "Rare +2–3 spell-level amulet",
+        "note": "Compare a Solar Amulet for Spirit, Lunar for ES, or Amber for Strength requirements. Tackle missing resists first, then look for all Spell Skills, local needs such as flat/% ES, and flat mana or regen on the mana build.",
+        "from": 5,
+        "to": 9
+      }
+    ],
+    "Rings": [
+      {
+        "name": "Rare Ruby, Sapphire or Topaz Ring",
+        "note": "Buy the implicit for the missing element. Add life, mana or an attribute. Use both rings to close elemental resistance gaps in maps.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Rare Pearl Ring",
+        "note": "Cast-speed implicit for snappy Ember. Seek fire or elemental damage plus useful resistances. On the ES reference, the Pearl replacement raised modeled Ember CombinedDPS about 3% but cut max mana from 1,713 to 1,522 and regen from 227 to 175 per second.",
+        "from": 5,
+        "to": 9
+      },
+      {
+        "name": "Rare high-mana resistance ring",
+        "note": "Search for flat mana, cast speed and mana regeneration. Choose the resistance implicit you need. The reference Ruby and Topaz rolls are around 190–200 mana. Lower rolls still work if the rotation is sustainable.",
+        "from": 6,
+        "to": 9
+      },
+      {
+        "name": "Dream Fragments · Sapphire Ring",
+        "note": "Mana stacking option for percentage mana, regen and chill/freeze protection. In the reference Archmage build, using its rare Topaz alternative dropped mana from 4,524 to 4,242 and capped lightning resistance, with faster casting. The rare is viable if you can cover freeze with a charm or other protection.",
+        "from": 8,
+        "to": 9
+      }
+    ],
+    "Belt": [
+      {
+        "name": "Rare Rawhide or Linen Belt",
+        "note": "Pick a useable base with life or mana, a resistance and enough charm slots. Prefer the implicit matching the flask you use more.",
+        "from": 1,
+        "to": 8
+      },
+      {
+        "name": "Rare Plate Belt",
+        "note": "Life, flat mana and two missing resists or chaos resistance, with two or three charm slots as available. Good all-purpose choice if buying individual upgrades.",
+        "from": 4,
+        "to": 9
+      },
+      {
+        "name": "Byrnabas · Wide Belt",
+        "note": "Optional Firestorm limit experiment. The 1.0 cold or lightning variant grants +1 to Limit of Storm Skills and the matching resistance. Fully sealed Unleash gives three casts, so the fourth slot is useful only if you add a cast or carry an existing storm. Check actual boss overlap and give up the slot if the rare belt solves defense.",
+        "from": 8,
+        "to": 9
+      }
+    ],
+    "Flasks": [
+      {
+        "name": "Highest usable Life and Mana Flasks",
+        "note": "Upgrade base as you level. Use extra recovery or lower charge cost when a boss outlasts your charges. More charges gained is better in dense maps than in an add-free phase.",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "Ultimate Life and Ultimate Mana Flasks",
+        "note": "A substantial recovery roll and lower charges per use are dependable. For long add-free fights, look for passive charge generation if available and confirm the 1.0 affix text. With life-cost spells, check that a flask recovers enough before your next cast.",
+        "from": 6,
+        "to": 9
+      }
+    ],
+    "Charms": [
+      {
+        "name": "Thawing, Stone or Silver Charm",
+        "note": "Pick freeze, stun or slows according to what actually stops your movement or casting. Add reduced charge cost or increased duration when available. Build toward a belt with room for multiple protections.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Staunching or Dousing Charm",
+        "note": "Swap in for a boss or map with frequent bleed or ignite. Dream Fragments can free a freeze-protection slot in the mana build.",
+        "from": 5,
+        "to": 9
+      }
+    ]
+  },
+  "decisions": {
+    "How to generate Lightning for Ember": [
+      {
+        "name": "Orb of Storms · all-spell setup",
+        "note": "Cast inside the orb until it has spent its pulses. Collecting its Lightning Infusion is automatic in 1.0. Keep Elemental Equilibrium off if you need the Orb to yield Lightning directly.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Living Bomb · fire-level setup",
+        "note": "With Elemental Equilibrium, the seed's Fire remnant becomes Lightning. Mark a pack before it dies, then detonate the seed by hitting or killing the target. Extra colours from Refracted Infusion can supply Fire and Cold for later Firestorm bursts.",
+        "from": 6,
+        "to": 9
+      }
+    ],
+    "How to allocate support sockets": [
+      {
+        "name": "Ember for steady output",
+        "note": "Start with Compressed Duration plus a damage support. Add Rapid Casting when longer volleys leave you exposed. If running Controlled Destruction on Ember, keep a separate spell that crits to trigger Tempest Caller.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Firestorm for a fixed target",
+        "note": "Prioritize Unleash. Add Rising Tempest, then Deliberation or Considered Casting for prepared openings. If costs exceed your practical budget, use Efficiency II. If you miss moving targets, shorten the cast or move damage sockets into Ember.",
+        "from": 6,
+        "to": 9
+      },
+      {
+        "name": "Elemental Penetration for resistant enemies",
+        "note": "In 1.0 the single-element penetration supports were consolidated. Compare the new Elemental Penetration support against another damage support using the same exposure, curse and enemy. Penetration has higher value when meaningful resistance remains after debuffs.",
+        "from": 6,
+        "to": 9
+      }
+    ],
+    "Where to put the next upgrade": [
+      {
+        "name": "Weapon or amulet",
+        "note": "If monsters live too long and resources are fine, prioritize spell levels and useful spell damage. Compare Fire-only levels against all-spell levels with the actual skill chosen.",
+        "from": 1,
+        "to": 9
+      },
+      {
+        "name": "Boots, armour or rings",
+        "note": "If more gear will not fix a missed cast window, add movement speed and shorten the cycle. If you run dry, look for flat mana, regeneration or Efficiency II. If you die before the second volley, cap resistances and add ES before buying another damage mod.",
+        "from": 1,
+        "to": 9
+      }
+    ],
+    "How much boss setup fits": [
+      {
+        "name": "Short or mobile window",
+        "note": "Apply Frost Bomb and the curse at range, fire a short Ember volley and move. Use Firestorm when the boss stops or commits to an animation.",
+        "from": 4,
+        "to": 9
+      },
+      {
+        "name": "Long stationary window",
+        "note": "Preload all three colours if practical, with Fire first. Wait for two seals, apply exposure and curse and center Firestorm on the boss's likely position. Too many casts can overwrite existing storms at the skill limit. Unleash repeats deal less damage and real output depends on hit rate and boss movement.",
+        "from": 7,
+        "to": 9
+      }
+    ],
+    "Stay on Energy Shield or change defenses": [
+      {
+        "name": "Energy Shield · default",
+        "note": "High local ES, recharge or Convalescence and reliable elemental and chaos resists. The 1.0 Firestorm buff supports this version without an expensive respec.",
+        "from": 6,
+        "to": 9
+      },
+      {
+        "name": "Mana stacking · without Archmage",
+        "note": "Try the mana engine and life-cost sustain before reserving an additional 100 Spirit. Use large ES or mana rolls, substantial regen and Life Remnants or Covenant sustain only after checking how you recover against bosses without adds.",
+        "from": 8,
+        "to": 9
+      },
+      {
+        "name": "Mana stacking · Archmage",
+        "note": "Optional late upgrade for a stable mana build. In the imported Archmage snapshot, toggling Archmage increased Firestorm modeled average hit from 4,501 to 8,387 with the same gear and selected skill. This version spends life for its linked Firestorm, so check actual life costs rather than extrapolating from the zero displayed mana cost.",
+        "from": 9,
+        "to": 9
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Grinding Gear Games 1.0 release notes",
+      "url": "https://pathofexile2.com/news/683"
+    },
+    {
+      "name": "Readable 1.0 patch notes and addenda",
+      "url": "https://poe2db.tw/us/Version_1.0.0"
+    },
+    {
+      "name": "Caliath's build and rotation",
+      "url": "https://www.reddit.com/r/pathofexile2builds/comments/1yi9w5x/10_ember_fusillade_firestorm_living_bomb_and_orb/"
+    },
+    {
+      "name": "Caliath's PoB reference",
+      "url": "https://pobb.in/X3HMlmA71pA5"
+    },
+    {
+      "name": "Firestorm, including hit-rate limits",
+      "url": "https://poe2db.tw/us/Firestorm"
+    },
+    {
+      "name": "Unleash seals and repeat penalty",
+      "url": "https://poe2db.tw/us/Unleash"
+    },
+    {
+      "name": "Elemental Infusions and Elemental Equilibrium",
+      "url": "https://poe2db.tw/us/Elemental_Infusions"
+    },
+    {
+      "name": "The Covenant, including Cultivated versions",
+      "url": "https://poe2db.tw/us/The_Covenant"
+    },
+    {
+      "name": "Dream Fragments normal and alternate rolls",
+      "url": "https://poe2db.tw/us/Dream_Fragments"
+    },
+    {
+      "name": "1.0 Byrnabas variants",
+      "url": "https://poe2db.tw/us/Byrnabas"
+    },
+    {
+      "name": "Archmage costs and reservation",
+      "url": "https://poe2db.tw/us/Archmage"
+    }
+  ],
+  "pobNote": "Calculations are fresh same-setup comparisons in PoB Community for PoE 2 v0.25.0, using the bundled 0.5 trees and saved configuration. Average Hit is PoB's selected-hit metric. The numbers illustrate item or toggle deltas under that setup and cannot represent measured 1.0 pinnacle damage, storm overlap or long-fight uptime."
+}

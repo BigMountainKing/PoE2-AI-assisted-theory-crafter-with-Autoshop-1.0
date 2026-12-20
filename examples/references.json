@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ember-stormweaver",
+    "name": "Ember Fusillade Stormweaver",
+    "author": "Caliath",
+    "tree_version": "0.5",
+    "notes": "Caster example with ten passive trees from Act 1 through mana-stacking endgame. The guide targets 1.0 and the published PoB snapshot uses the 0.5 passive tree.",
+    "share_url": "https://pobb.in/X3HMlmA71pA5",
+    "guide_url": "https://www.reddit.com/r/pathofexile2builds/comments/1yi9w5x/10_ember_fusillade_firestorm_living_bomb_and_orb/"
+  },
+  {
+    "id": "earthshatter-titan",
+    "name": "Earthshatter Titan",
+    "author": "KpShamino",
+    "tree_version": "0.5",
+    "notes": "Level 96 mace Warrior reference with full equipment. The guide targets 1.0 and the published PoB snapshot uses the 0.5 passive tree.",
+    "share_url": "https://pobb.in/-UU8p3Vpyzny",
+    "guide_url": "https://www.youtube.com/watch?v=BUJlaI73Zo0"
+  }
+]

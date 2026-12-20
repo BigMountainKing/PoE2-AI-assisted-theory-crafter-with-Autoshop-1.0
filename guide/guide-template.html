@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Stormweaver Build Guide · Path of Exile 2</title>
+<style>
+:root {
+  color-scheme: dark;
+  --night: #141310;
+  --panel: #1c1a16;
+  --panel-raised: #24211c;
+  --line: #3b342a;
+  --ink: #f2e9dc;
+  --muted: #c5b6a4;
+  --accent: #f3aa77;
+  --pale: #f9d2a9;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--night);
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+a { color: var(--pale); text-underline-offset: .18em; }
+button, select, textarea { font: inherit; }
+button, select { color: var(--ink); }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 3px;
+}
+.skip {
+  position: fixed;
+  z-index: 5;
+  inset: .65rem auto auto .65rem;
+  padding: .6rem 1rem;
+  background: var(--panel);
+  transform: translateY(-160%);
+}
+.skip:focus { transform: none; }
+.wrap { width: min(78rem, calc(100% - 3rem)); margin-inline: auto; }
+.mast {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid #64402b;
+  background:
+    linear-gradient(90deg, #18140ff0 20%, #1b140eef 43%, #25181055 100%),
+    radial-gradient(ellipse at 88% 66%, #77432a 0, #3d271b 22%, #1c1510 59%);
+}
+.hero-image {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  top: 0;
+  right: 0;
+  width: 61%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 37%;
+  pointer-events: none;
+  opacity: .82;
+  mask-image: linear-gradient(90deg, transparent, #000 43%, #000 86%, transparent);
+}
+.mast:has(.hero-image:not([hidden])) .hero-art { display: none; }
+.mast:has(.hero-image:not([hidden])) .hero-art::before { box-shadow: none; }
+.mast-inner { position: relative; padding-block: clamp(2.7rem, 7vw, 6.5rem); }
+.hero-art {
+  position: absolute;
+  z-index: -1;
+  right: -2rem;
+  top: 50%;
+  width: clamp(17rem, 42vw, 40rem);
+  aspect-ratio: 1.22;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hero-art::before, .hero-art::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.hero-art::before {
+  inset: 2% 5%;
+  transform: rotate(-25deg);
+  background:
+    radial-gradient(circle at 50% 52%, #fff0cb 1%, #fbb379 3%, #ff843b79 9%, transparent 28%),
+    radial-gradient(ellipse at center, #6a251a77 0 23%, transparent 49%),
+    repeating-radial-gradient(ellipse at center, #b7764b00 0 16%, #bd744f33 17%, #f5a064aa 17.4%, #c8835530 18%, #ae663911 19%, transparent 21%);
+  box-shadow: 0 0 7rem -4rem #fda056;
+}
+.hero-art::after {
+  inset: 14% 14%;
+  transform: rotate(27deg);
+  border: 1px solid #eab47c55;
+  box-shadow: inset 0 0 2.5rem #de79393d, 0 0 3rem #e782312f;
+  background:
+    radial-gradient(circle at 12% 35%, #ffc497 0 .11rem, transparent .16rem),
+    radial-gradient(circle at 87% 31%, #ffd6a1 0 .1rem, transparent .18rem),
+    radial-gradient(circle at 78% 72%, #ff9b5b 0 .13rem, transparent .25rem),
+    radial-gradient(circle at 23% 88%, #ff934b 0 .08rem, transparent .18rem),
+    radial-gradient(circle at 29% 17%, #ffd6b4 0 .06rem, transparent .18rem),
+    radial-gradient(circle at 67% 12%, #e79b73 0 .06rem, transparent .17rem),
+    linear-gradient(126deg, transparent 48%, #f6ad7a43 49.6%, #ffe3bf9c 50%, #dd773544 50.3%, transparent 51%);
+}
+.kicker, .section-label {
+  display: block;
+  margin: 0;
+  color: var(--accent);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; }
+h1 { margin: .5rem 0 .35rem; font-size: clamp(3rem, 8vw, 6.6rem); letter-spacing: -.057em; }
+.hero-subtitle { margin: 0; color: var(--pale); font: clamp(1.15rem, 2.7vw, 1.85rem)/1.35 var(--serif); }
+.hero-purpose { max-width: 34rem; margin: .85rem 0 0; color: var(--muted); }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(0, 4fr);
+  gap: clamp(1.1rem, 3.4vw, 3.45rem);
+  align-items: start;
+  padding-block: clamp(1.7rem, 4vw, 3.6rem) 2rem;
+}
+.side { position: sticky; top: 1rem; }
+.chapter-list { display: grid; gap: .3rem; list-style: none; padding: 0; margin: .85rem 0 0; }
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: .36rem .6rem;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.chapter:hover { background: var(--panel); color: var(--ink); }
+.chapter[aria-current="step"] {
+  border-color: #7f543b;
+  background: #302119;
+  color: var(--ink);
+  box-shadow: inset 2px 0 var(--accent);
+}
+.chapter-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 1px solid #655544;
+  color: var(--pale);
+  font-size: .66rem;
+  font-family: var(--serif);
+}
+.side-reference { display: inline-block; margin: 1.15rem .6rem 0; font-size: .84rem; }
+main:focus, #stage-title:focus { outline: none; }
+.stage-header {
+  padding: 0 0 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.stage-header h2 { margin: .35rem 0 .55rem; font-size: clamp(2.05rem, 4.3vw, 3.7rem); text-wrap: balance; }
+.stage-header .rich { margin: 0; max-width: 45rem; color: var(--muted); }
+.skills, .build-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .85rem;
+}
+.card {
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.3rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  overflow-wrap: anywhere;
+}
+.card.boss { background: linear-gradient(145deg, #352219, var(--panel) 65%); border-color: #674332; }
+.card .section-label { margin-bottom: .55rem; }
+.card h3 { margin-bottom: .65rem; font-size: 1.4rem; }
+.rich { color: var(--ink); }
+.rich p, .rich ul, .rich dl { margin: 0; }
+.rich p { white-space: pre-line; }
+.rich ul, .rich ol { padding-left: 1.25rem; }
+.rich li + li, .rich dd + dt { margin-top: .3em; }
+.rich dt { color: var(--pale); font-weight: 650; }
+.rich dd { margin-left: 0; }
+.gate {
+  margin-top: .85rem;
+  padding: .7rem 1rem .8rem;
+  border-left: 2px solid var(--accent);
+  background: #241b14;
+  overflow-wrap: anywhere;
+}
+.gate .section-label { margin-bottom: .2rem; }
+.chapter-controls { display: flex; flex-wrap: wrap; margin-top: 1rem; gap: .6rem; }
+.btn {
+  min-height: 2.55rem;
+  padding: .35rem .8rem;
+  border: 1px solid #766253;
+  border-radius: .25rem;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .88rem;
+}
+.btn:hover { background: var(--panel-raised); border-color: var(--pale); }
+.btn.next { margin-left: auto; background: #332319; }
+.choices, .references { margin-top: 1.9rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.section-head h2, .references h2 { margin: .3rem 0 .25rem; font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.section-note, .references > p { color: var(--muted); font-size: .92rem; }
+.section-note { margin: .4rem 0 .85rem; }
+.choice-groups { display: grid; gap: .65rem; }
+details { border: 1px solid var(--line); border-radius: .3rem; background: var(--panel); }
+summary { padding: .72rem .92rem; color: var(--pale); cursor: pointer; font-weight: 650; }
+summary::marker { color: var(--accent); }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+.choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  padding: .65rem;
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  gap: .35rem;
+  padding: .8rem;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+}
+.choice label { font-weight: 650; font-size: .88rem; }
+.choice select, .bench-select select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: .32rem .42rem;
+  border-radius: .25rem;
+  border: 1px solid #746453;
+  background: var(--panel-raised);
+  font-size: .88rem;
+}
+.choice output { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; white-space: pre-line; }
+.status { margin: .45rem 0 0; min-height: 1.6em; color: var(--muted); font-size: .84rem; }
+.benchmark { margin-top: .9rem; }
+.bench-inner { padding: .85rem; }
+.bench-select { display: grid; gap: .3rem; }
+.bench-select select { max-width: 31rem; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+  margin: .75rem 0;
+}
+.stat { padding: .6rem; border: 1px solid var(--line); border-radius: .24rem; background: var(--night); }
+.stat dt { color: var(--muted); font-size: .77rem; line-height: 1.35; }
+.stat dd { margin: .15rem 0 0; color: var(--pale); font-size: clamp(.94rem, 2.8vw, 1.3rem); font-weight: 650; }
+#bench-advice { display: block; margin-bottom: .75rem; color: var(--muted); font-size: .9rem; }
+.pob-inner { display: grid; gap: .5rem; padding: .75rem .95rem; }
+.pob-inner label { color: var(--muted); font-size: .9rem; }
+.pob-inner textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 4rem;
+  padding: .5rem;
+  border: 1px solid #746453;
+  background: var(--night);
+  color: var(--ink);
+  font: .82rem/1.45 monospace;
+}
+.pob-inner button { justify-self: start; }
+.ref-list { display: flex; gap: .45rem 1.15rem; flex-wrap: wrap; list-style: none; padding: 0; font-size: .9rem; }
+footer { border-top: 1px solid var(--line); padding: 1.2rem 0; color: var(--muted); font-size: .8rem; }
+[hidden] { display: none !important; }
+@media (max-width: 810px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .chapter-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chapter { border-color: var(--line); }
+  .side-reference { margin: .65rem 0 0; }
+}
+@media (max-width: 530px) {
+  .hero-image { opacity: .42; width: 76%; mask-image: linear-gradient(90deg, transparent, #000 80%); }
+  .side-reference { display: block; }
+  .wrap { width: calc(100% - 1.5rem); }
+  .hero-art { opacity: .45; right: -7rem; }
+  .chapter { padding: .3rem; gap: .3rem; font-size: .76rem; }
+  .skills, .build-detail, .choice-list { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to guide</a>
+<header class="mast">
+  <img id="hero-image" class="hero-image" alt="" hidden>
+  <div class="mast-inner wrap">
+    <div class="hero-art" aria-hidden="true"></div>
+    <p class="kicker">Path of Exile 2 · Sorceress · Patch 1.0</p>
+    <h1>Stormweaver</h1>
+    <p class="hero-subtitle">Ember Fusillade → Firestorm</p>
+    <p class="hero-purpose">Clear packs with chaining embers. When a boss commits to an attack, drop a fire-infused storm where it stands.</p>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav class="side" aria-label="Milestones">
+    <p class="section-label">Milestones</p>
+    <ol id="chapters" class="chapter-list"></ol>
+      <a class="side-reference" id="bench-link" href="#ring-comparison" hidden>Ring comparison ↓</a>
+    <a class="side-reference" href="#references">Path of Building &amp; sources ↓</a>
+  </nav>
+  <main id="guide" tabindex="-1">
+    <noscript><p>Enable JavaScript to read the guide and use the stage selectors. The guide runs offline.</p></noscript>
+    <article aria-labelledby="stage-title">
+      <header class="stage-header">
+        <p class="section-label" id="stage-label"></p>
+        <h2 id="stage-title" tabindex="-1"></h2>
+        <div class="rich" id="stage-focus"></div>
+      </header>
+      <div class="skills">
+        <section class="card">
+          <p class="section-label">Packs</p>
+          <h3>Clear</h3>
+          <div class="rich" id="stage-clear"></div>
+        </section>
+        <section class="card boss">
+          <p class="section-label">Single target</p>
+          <h3>Boss rotation</h3>
+          <div class="rich" id="stage-boss"></div>
+        </section>
+      </div>
+      <div class="build-detail">
+        <section class="card"><h3>Gems &amp; supports</h3><div class="rich" id="stage-gems"></div></section>
+        <section class="card"><h3>Passive tree</h3><div class="rich" id="stage-tree"></div></section>
+        <section class="card"><h3>Gear priorities</h3><div class="rich" id="stage-gear"></div></section>
+      </div>
+      <details class="benchmark">
+        <summary id="route-title"></summary>
+        <div class="pob-inner">
+          <p>Import this passive-only plan into Path of Building 2. The current milestone opens first. Use the tree dropdown to see all nine stages. The point totals are targets, so finish the route as points become available.</p>
+          <p>Take Intelligence on travel nodes unless gear or supports require another attribute. Start the Act 2 Intelligence path early if you need 28 Intelligence for Ember and Orb. The final tree follows the Energy Shield route.</p>
+          <label for="route-code">Patch 1.0 passive tree code</label>
+          <textarea id="route-code" readonly rows="2" spellcheck="false"></textarea>
+          <button class="btn" type="button" id="route-copy">Copy tree code</button>
+          <span role="status" id="route-feedback"></span>
+        </div>
+      </details>
+      <section class="gate" aria-labelledby="gate-label">
+        <p id="gate-label" class="section-label">When to move on</p>
+        <div class="rich" id="stage-gate"></div>
+      </section>
+      <div class="chapter-controls">
+        <button id="previous" class="btn" type="button"></button>
+        <button id="next" class="btn next" type="button"></button>
+      </div>
+    </article>
+    <section class="choices" aria-labelledby="choices-title">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Your setup</p>
+          <h2 id="choices-title">Items &amp; build choices</h2>
+        </div>
+        <button id="reset" class="btn" type="button">Reset this milestone</button>
+      </div>
+      <p id="choice-note" class="section-note">Use the milestone’s gear and gem priorities when weighing the options below. Item swaps are advisory. Your choices are saved in this browser for each milestone.</p>
+      <div class="choice-groups">
+        <details open><summary>Item slots</summary><div class="choice-list" id="slots"></div></details>
+        <details open><summary>Build decisions</summary><div class="choice-list" id="decisions"></div></details>
+      </div>
+      <p class="status" id="choice-status" role="status"></p>
+      <details id="ring-comparison" class="benchmark" hidden>
+        <summary>Endgame ring comparison</summary>
+        <div class="bench-inner">
+          <p class="section-note">These three rings use the archived level 97 build on the 0.5 passive tree in Path of Building 2 v0.26.0. Each uses the same Guardian/Pinnacle configuration with Firestorm selected. Average Hit estimates damage per hit and excludes overlap and uptime. Eldritch Battery accounts for the zero Energy Shield.</p>
+          <div class="bench-select">
+            <label for="bench-select">Ring setup</label>
+            <select id="bench-select" aria-describedby="bench-advice"></select>
+          </div>
+          <dl class="stats" aria-live="polite">
+            <div class="stat"><dt>Firestorm Average Hit</dt><dd id="bench-hit"></dd></div>
+            <div class="stat"><dt>Max Mana</dt><dd id="bench-mana"></dd></div>
+            <div class="stat"><dt>Life</dt><dd id="bench-life"></dd></div>
+            <div class="stat"><dt>Energy Shield</dt><dd id="bench-energy-shield"></dd></div>
+          </dl>
+          <output id="bench-advice" for="bench-select"></output>
+          <button id="bench-download" class="btn" type="button">Download PoB XML</button>
+        </div>
+      </details>
+    </section>
+    <section id="references" class="references" aria-labelledby="references-title">
+      <h2 id="references-title">Path of Building &amp; sources</h2>
+      <p>The original Path of Building code uses the 0.5 passive tree. The progression above is written for 1.0. Use the code as a reference and check paths, gems and stats against the current game.</p>
+      <details id="pob">
+        <summary>Original Path of Building code</summary>
+        <div class="pob-inner">
+          <label for="pob-code">Copy into Path of Building 2 to inspect the original setup.</label>
+          <textarea id="pob-code" rows="3" readonly spellcheck="false"></textarea>
+          <button id="copy" class="btn" type="button">Copy PoB code</button>
+          <p id="copy-status" class="status" role="status"></p>
+        </div>
+      </details>
+      <ul class="ref-list" id="sources"></ul>
+      <p id="art-credit" hidden>Sorceress artwork © Grinding Gear Games, from the Path of Building Community assets.</p>
+    </section>
+  </main>
+</div>
+<footer><div class="wrap">Stormweaver · Path of Exile 2</div></footer>
+<script>
+(() => {
+  'use strict';
+  const data=__GUIDE_DATA__;
+  const byId = id => document.getElementById(id);
+  const milestoneNames = [
+    'Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Early maps', 'Transition', 'Late game'
+  ];
+  const milestoneSymbols = ['I', 'II', 'III', 'IV', 'V', 'VI', 'M', 'T', 'L'];
+  const milestoneIds = [
+    'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6', 'early-maps', 'transition', 'late-game'
+  ];
+  const fields = ['focus', 'clear', 'boss', 'gems', 'tree', 'gear', 'gate'];
+  const storageKey = 'poe2-stormweaver-1.0-milestone-options';
+  const stages = data.stages;
+  let active = 0;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; }
+  catch { /* Choices stay available for the current page session. */ }
+
+  function element(tag, content) {
+    const node = document.createElement(tag);
+    node.textContent = content ?? '';
+    return node;
+  }
+
+  const heroImage = byId('hero-image');
+  if (data.art) {
+    heroImage.src = data.art;
+    heroImage.hidden = false;
+    byId('art-credit').hidden = false;
+  }
+
+  const benchmarks = data.bench || [];
+  if (benchmarks.length) {
+    const comparison = byId('ring-comparison');
+    const benchSelect = byId('bench-select');
+    const download = byId('bench-download');
+    const benchLink = byId('bench-link');
+    const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    const stats = {
+      hit: 'bench-hit', mana: 'bench-mana', life: 'bench-life', energyShield: 'bench-energy-shield'
+    };
+    comparison.hidden = false;
+    benchLink.hidden = false;
+    benchLink.addEventListener('click', () => { comparison.open = true; });
+    benchmarks.forEach((entry, index) => {
+      const option = element('option', entry.name);
+      option.value = String(index);
+      benchSelect.append(option);
+    });
+
+    function updateComparison() {
+      const entry = benchmarks[benchSelect.selectedIndex];
+      for (const [key, id] of Object.entries(stats)) {
+        byId(id).textContent = entry[key] == null ? '—' : format.format(entry[key]);
+      }
+      byId('bench-advice').textContent = entry.note || '';
+      download.disabled = !entry.xml;
+    }
+
+    benchSelect.addEventListener('change', updateComparison);
+    download.addEventListener('click', () => {
+      const entry = benchmarks[benchSelect.selectedIndex];
+      if (!entry.xml) return;
+      const blob = new Blob([entry.xml], { type: 'application/xml' });
+      const link = element('a');
+      link.href = URL.createObjectURL(blob);
+      const filename = entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      link.download = 'stormweaver-' + (filename || 'ring-comparison') + '.xml';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+    if (location.hash === '#ring-comparison') comparison.open = true;
+    updateComparison();
+  }
+
+  function renderRich(container, content) {
+    container.replaceChildren();
+    if (content == null || content === '') return;
+    if (Array.isArray(content)) {
+      const list = element('ul');
+      for (const item of content) {
+        const row = element('li');
+        renderRich(row, item);
+        list.append(row);
+      }
+      container.append(list);
+    } else if (typeof content === 'object') {
+      if ('name' in content && 'note' in content) {
+        container.append(element('p', [content.name, content.note].filter(Boolean).join(' — ')));
+        return;
+      }
+      const list = element('dl');
+      for (const [label, value] of Object.entries(content)) {
+        const detail = element('dd');
+        renderRich(detail, value);
+        list.append(element('dt', label), detail);
+      }
+      container.append(list);
+    } else {
+      container.append(element('p', content));
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
+    catch { /* Keep the in-memory selections when storage is unavailable. */ }
+  }
+
+  function renderChoices(group, entries) {
+    const list = byId(group);
+    list.replaceChildren();
+    const selections = saved[active] || {};
+    Object.entries(entries || {}).forEach(([labelText, options], index) => {
+      const milestone = active + 1;
+      const available = options
+        .map((option, optionIndex) => ({ ...option, optionIndex }))
+        .filter(option => (option.from ?? 1) <= milestone && milestone <= (option.to ?? stages.length));
+      if (!available.length) return;
+
+      const row = element('div');
+      row.className = 'choice';
+      const label = element('label', labelText);
+      const select = element('select');
+      const output = element('output');
+      const choiceKey = group + ':' + labelText;
+      select.id = group + '-' + index;
+      output.id = select.id + '-note';
+      select.setAttribute('aria-describedby', output.id);
+      output.setAttribute('for', select.id);
+      output.setAttribute('aria-live', 'polite');
+      label.htmlFor = select.id;
+      available.forEach(option => {
+        const node = element('option', option.name);
+        node.value = String(option.optionIndex);
+        select.append(node);
+      });
+      const preferred = available.findIndex(option => option.optionIndex === selections[choiceKey]);
+      select.selectedIndex = preferred === -1 ? 0 : preferred;
+      const updateAdvice = () => { output.textContent = available[select.selectedIndex]?.note ?? ''; };
+      select.addEventListener('change', () => {
+        (saved[active] ||= {})[choiceKey] = Number(select.value);
+        save();
+        updateAdvice();
+        byId('choice-status').textContent = '';
+      });
+      updateAdvice();
+      row.append(label, select, output);
+      list.append(row);
+    });
+    list.parentElement.hidden = !list.childElementCount;
+    return list.childElementCount;
+  }
+
+  function renderSelections() {
+    const slotCount = renderChoices('slots', data.slots);
+    const decisionCount = renderChoices('decisions', data.decisions);
+    const hasChoices = slotCount + decisionCount > 0;
+    byId('choice-note').hidden = !hasChoices;
+    byId('reset').hidden = !hasChoices;
+  }
+
+  byId('route-copy').addEventListener('click', async () => {
+    const field = byId('route-code');
+    field.select();
+    try {
+      await navigator.clipboard.writeText(field.value);
+      byId('route-feedback').textContent = 'Tree code copied.';
+    } catch {
+      byId('route-feedback').textContent = 'Code selected. Press Ctrl+C to copy.';
+    }
+  });
+
+  function renderChapter(index, moveFocus) {
+    if (!stages[index]) return;
+    active = index;
+    const stage = stages[index];
+    byId('route-title').textContent = 'PoB tree · ' + data.routes[index].title;
+    byId('route-code').value = data.routes[index].code;
+    byId('route-feedback').textContent = '';
+    byId('stage-label').textContent = milestoneNames[index];
+    byId('stage-title').textContent = stage.title || milestoneNames[index];
+    for (const field of fields) renderRich(byId('stage-' + field), stage[field]);
+    for (const [buttonIndex, button] of chapterButtons.entries()) {
+      if (index === buttonIndex) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    }
+    const previous = byId('previous');
+    const next = byId('next');
+    previous.hidden = index === 0;
+    next.hidden = index === stages.length - 1;
+    previous.textContent = '← ' + (milestoneNames[index - 1] || '');
+    next.textContent = (milestoneNames[index + 1] || '') + ' →';
+    byId('choice-status').textContent = '';
+    renderSelections();
+    if (moveFocus) byId('stage-title').focus();
+  }
+
+  function showChapter(index) {
+    if (!stages[index]) return;
+    const hash = '#' + milestoneIds[index];
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    renderChapter(index, true);
+  }
+
+  const chapterButtons = stages.map((stage, index) => {
+    const item = element('li');
+    const button = element('button');
+    const icon = element('span', milestoneSymbols[index]);
+    const name = element('span', milestoneNames[index] || stage.title);
+    button.type = 'button';
+    button.className = 'chapter';
+    icon.className = 'chapter-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(icon, name);
+    button.addEventListener('click', () => showChapter(index));
+    item.append(button);
+    byId('chapters').append(item);
+    return button;
+  });
+
+  byId('previous').addEventListener('click', () => showChapter(active - 1));
+  byId('next').addEventListener('click', () => showChapter(active + 1));
+  byId('reset').addEventListener('click', () => {
+    delete saved[active];
+    save();
+    renderSelections();
+    byId('choice-status').textContent = 'Choices reset for ' + milestoneNames[active] + '.';
+  });
+  window.addEventListener('popstate', () => {
+    const index = milestoneIds.indexOf(location.hash.slice(1));
+    if (index !== -1 || !location.hash) renderChapter(Math.max(0, index), true);
+  });
+
+  const pobCode = byId('pob-code');
+  pobCode.value = data.pobCode || '';
+  byId('pob').hidden = !pobCode.value;
+  byId('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pobCode.value);
+      byId('copy-status').textContent = 'Path of Building code copied.';
+    } catch {
+      pobCode.focus();
+      pobCode.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); }
+      catch { /* Leave the code selected for manual copying. */ }
+      byId('copy-status').textContent = copied
+        ? 'Path of Building code copied.'
+        : 'Code selected. Press Ctrl+C or Command+C to copy.';
+    }
+  });
+
+  for (const source of data.sources || []) {
+    const item = element('li');
+    const link = element('a', source.name);
+    link.href = source.url;
+    item.append(link);
+    byId('sources').append(item);
+  }
+
+  renderChapter(Math.max(0, milestoneIds.indexOf(location.hash.slice(1))), false);
+})();
+</script>
+</body>
+</html>

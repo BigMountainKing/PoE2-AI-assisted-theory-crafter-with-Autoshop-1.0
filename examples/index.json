@@ -1,0 +1,30 @@
+[
+  {
+    "id": "minions",
+    "name": "Raise Zombie and Contagion Infernalist",
+    "author": "Workbench",
+    "tree_version": "1.0",
+    "notes": "Synthetic fixture for minion output and damage over time. For testing only."
+  },
+  {
+    "id": "spark",
+    "name": "Spark and Arc Stormweaver",
+    "author": "Workbench",
+    "tree_version": "1.0",
+    "notes": "Minimal synthetic fixture. For testing only."
+  },
+  {
+    "id": "slam",
+    "name": "Rolling Slam and Earthshatter Titan",
+    "author": "Workbench",
+    "tree_version": "1.0",
+    "notes": "Minimal synthetic fixture. For testing only."
+  },
+  {
+    "id": "bow",
+    "name": "Lightning Arrow and Lightning Rod Deadeye",
+    "author": "Workbench",
+    "tree_version": "1.0",
+    "notes": "Minimal synthetic fixture. For testing only."
+  }
+]

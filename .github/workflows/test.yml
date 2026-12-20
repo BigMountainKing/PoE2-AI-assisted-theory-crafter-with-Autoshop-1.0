@@ -1,0 +1,39 @@
+name: Workbench checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -v
+      - run: python theorycraft.py build-summary spark --json
+      - run: python render_guide.py
+      - run: node arena/sim.test.js
+      - run: node --check arena/main.js
+      - run: python audit_release.py
+  pob-integration:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: pwsh
+        run: ./setup-pob.ps1 -HeadlessOnly
+      - run: python -m unittest discover -v
+      - run: python theorycraft.py rank spark --items examples/rings.json --slot "Ring 1" --metric life

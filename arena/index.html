@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>PoE2 Workbench</title>
+<link href="/style.css" rel="stylesheet">
+<body>
+<header><div class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M24 2 43 13V35L24 46 5 35V13ZM5 13 24 24 43 13M24 24V46M14 18V30L24 36 34 30V18M14 18 24 12 34 18"/></svg>
+    <div><b>PoE2 Workbench</b><small>Path of Building · Local</small></div>
+  </div>
+  <nav aria-label="Tools">
+    <button data-tab="hero" class="on">Character</button>
+    <button data-tab="sim">Boss simulator</button>
+    <button data-tab="shop">Gear &amp; trade</button>
+    <button data-tab="campaign">Campaign</button>
+    <button data-tab="history">History</button>
+  </nav>
+  <button class="primary" id="refresh" title="Rescan local saves and reset gear previews">Reload files</button>
+</div></header>
+<main>
+  <div id="settings">
+    <div class="row choices">
+      <label>Build <select id="build"></select></label>
+      <label>Primary skill <select id="skill"></select></label>
+      <label>Secondary skill <select id="secondary"></select></label>
+    </div>
+    <div class="row targets">
+      <label>Enemy <select id="boss"></select></label>
+      <label>Resistance penalty <select id="stage"></select></label>
+      <label>Distance <select id="distance"></select></label>
+      <button id="reset">Use PoB settings</button>
+    </div>
+  </div>
+  <div id="notice" role="status"></div><div id="preview"></div>
+  <section id="hero"></section><section id="sim" hidden></section><section id="shop" hidden></section>
+  <section id="campaign" hidden>
+    <p>Progress is saved in this browser for each build. To start from the active PoB resistances, choose a campaign stage above. Only count rewards missing from the save. Checkmarks never change PoB calculations.</p>
+    <iframe title="Campaign companion"></iframe>
+  </section>
+  <section id="history" hidden></section>
+  <footer>Unofficial community tool. Not affiliated with or endorsed by Grinding Gear Games.</footer>
+</main>
+<script src="/sim.js"></script>
+<script src="/shop.js"></script>
+<script src="/main.js"></script>
+</body></html>

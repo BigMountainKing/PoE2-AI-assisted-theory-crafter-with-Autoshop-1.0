@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbench · Campaign companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#183333,transparent 55%),#0d171a;color:#edf1e9;font:15px/1.5 "Segoe UI",sans-serif;min-height:100vh;--gold:#eac484;--teal:#80dec5;--mute:#adbfbe;--line:#314448;--card:#142226}
+main{max-width:1140px;margin:auto;padding:36px 26px}header,.row,.brand,.filters,nav,label{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:24px}.brand{gap:18px}.over,small{color:var(--gold);text-transform:uppercase;font:bold 11px/1.45 "Segoe UI",sans-serif;letter-spacing:1.8px}h1,h2{font:normal 36px/1.2 Georgia;margin:4px 0}h2{font-size:24px}p{margin:8px 0;color:var(--mute)}button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}button,select,input[type=number]{cursor:pointer;background:#102025;border:1px solid #42595d;border-radius:7px;padding:8px 12px;font-size:14px}button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button.active,button.primary{background:var(--teal);color:#102025;border-color:var(--teal);font-weight:600}#save{font-size:13px}#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card,aside,article{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:22px}.card{padding:16px 20px}.value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.muted,.value span{color:var(--mute);font-size:14px;font-weight:400}progress{width:100%;height:6px;display:block;border:none;border-radius:4px;overflow:hidden;margin-top:9px;background:#293a3e}progress::-webkit-progress-bar{background:#293a3e}progress::-webkit-progress-value{background:var(--teal)}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}nav{flex-wrap:wrap;gap:5px;margin:20px 0 10px}nav button{padding:6px 11px}article,aside{min-width:0}aside{position:sticky;top:14px}label{cursor:pointer}input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin:2px 0}.quest{padding:16px 0;border-top:1px solid var(--line)}.quest:last-child{padding-bottom:0}.quest label{align-items:start}.quest strong{font-size:16px}.quest p{font-size:14px;margin:4px 0 0 32px}.quest select{margin:9px 0 0 32px;max-width:calc(100% - 32px)}.quest.done strong{color:var(--teal)}.filters{justify-content:space-between;flex-wrap:wrap;margin:14px 0;color:var(--mute);font-size:14px}#rewards h3{color:var(--gold);font-size:14px;letter-spacing:.7px;margin:20px 0 8px}.tag{font-size:12px;white-space:nowrap;color:var(--gold);margin-left:auto}aside .row{margin-top:14px}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 0 10px 5px;text-align:right;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--mute);font-size:12px}td:first-child,th:first-child{text-align:left;padding-left:0}td{font-weight:600}.ok{color:var(--teal)}.warn{color:var(--gold)}#hint{background:#1b3033;padding:12px;border-left:2px solid var(--gold);color:#e9ede7;font-size:14px;margin:0 0 16px}details{margin-top:18px;font-size:14px}summary{color:var(--teal);cursor:pointer}input[type=number]{width:82px;cursor:text}.numbers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.numbers label{display:grid;gap:4px}.foot{margin:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}a{color:var(--teal)}dialog{color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:min(530px,94vw);padding:24px}dialog::backdrop{background:#0009}textarea{font:14px/1.5 "Segoe UI";width:100%;height:220px;background:#0d171a;color:inherit;padding:10px;margin:12px 0}#copy{display:flex;gap:8px;align-items:center}
+@media(max-width:840px){.layout{grid-template-columns:1fr}aside{position:static;grid-row:1}main{padding:20px 14px}#summary{gap:6px;margin:14px 0}.card{padding:12px}.card small{letter-spacing:.6px;font-size:10px}.brand svg{display:none}h1{font-size:30px}.value{font-size:21px}.value span{font-size:12px}article,aside{padding:16px}.quest label{flex-wrap:wrap;gap:6px}.quest strong{max-width:calc(100% - 26px)}.quest p{margin-left:26px}}
+</style>
+<main>
+<header><div class="brand"><svg width="59" height="64" viewBox="0 0 64 64" stroke="#eac484" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="32" cy="32" r="28" opacity=".45"/><path d="M10 17Q51 13 47 54L10 17ZM10 17L16 48 47 54M10 54L53 11M42 13L53 11 51 22M6 51L12 45M13 58L19 52"/></svg><div><div class="over">Path of Exile II &nbsp; / &nbsp; Workbench</div><h1>Campaign companion</h1></div></div><div><button id="share" class="primary">Copy build notes</button><div id="save" class="muted" role="status"></div></div></header>
+<div id="summary"></div>
+<div class="layout"><article>
+<h2>Permanent rewards</h2><p>Tick rewards you've collected and used. Your PoB import can't confirm these.</p>
+<nav id="tabs" aria-label="Filter rewards by act"></nav>
+<div class="filters"><select id="kind" aria-label="Reward type"><option value="">All rewards</option><option>Resistance</option><option>Passive points</option><option>Spirit</option><option>Choices</option></select><label><input type="checkbox" id="missing">Unclaimed only</label></div>
+<div id="rewards"></div>
+</article>
+<aside><div class="over">Defence planner</div><h2>Ready for the next act?</h2>
+<div class="row"><label for="stage">Current stage</label><select id="stage"></select></div>
+<div class="row"><label for="goal">Target per element</label><select id="goal"><option value="50">50%</option><option value="75">75%</option></select></div>
+<div id="forecast" aria-live="polite"></div>
+<div id="base" class="muted"></div>
+<details><summary>Update from your character sheet</summary>
+<p>First tick your claimed rewards and select your current act. Enter the uncapped elemental values with your usual gear and no temporary buffs. Claimed bonuses are already included in these numbers.</p>
+<form id="edit"><div class="numbers"></div><button>Use these values</button> <button id="restore" type="button">Use PoB snapshot</button></form></details>
+<details><summary>How the estimates work</summary><p>Each act after Act 1 subtracts 10 percentage points, reaching −60% at endgame. We keep gear and passives fixed and include only ticked bonuses available by the displayed stage. Gap is the extra resistance needed at the next stage. Values are uncapped so you can see surplus.</p><p>Spirit and passive totals count claimed campaign and Expedition rewards only. Choice effects such as mana regeneration are recorded in your notes. The disputed Isle of Kin bonus is excluded.</p></details>
+</aside></div>
+<div class="foot muted"><span>Offline · Patch 1.0 · <a href="Campaign-Rewards.md">Campaign notes and sources</a></span><button id="reset">Reset tracker</button></div>
+<dialog id="notes"><h2>Build notes</h2><p>Paste these into chat for the next gear comparison.</p><textarea readonly aria-label="Build notes"></textarea><div class="row"><button id="copy" class="primary">Copy text</button><button id="close">Close</button></div></dialog>
+</main>
+<script>
+const data=[
+ {
+  "name": "Clearfell",
+  "text": "Defeat Beira of the Rotten Pack and use the Head of the Winter Wolf for +10% Cold Resistance.",
+  "act": 0
+ },
+ {
+  "name": "Hunting Grounds",
+  "text": "Defeat the Crowbell for 2 passive points.",
+  "act": 0
+ },
+ {
+  "name": "Freythorn",
+  "text": "Complete the Ritual Altars, defeat the King in the Mists and use the Gembloom Skull for 30 Spirit.",
+  "act": 0
+ },
+ {
+  "name": "Ogham Farmlands",
+  "text": "Find the lute and return it to Una for 2 passive points.",
+  "act": 0
+ },
+ {
+  "name": "Ogham Manor",
+  "text": "Defeat Candlemass, the Living Rite and use the essence for +20 maximum Life.",
+  "act": 0
+ },
+ {
+  "name": "Keth",
+  "text": "Defeat Kabala, Constrictor Queen for 2 passive points.",
+  "act": 1
+ },
+ {
+  "name": "Valley of the Titans",
+  "text": "Complete Ancient Vows. Bring the Kabala Clan Relic from Keth and the Sun Clan Relic from the Bone Pits to the altar. Both choices grant +1 charm slot. Kabala gives 30% increased charm charges gained. Sun gives 30% increased charm effect duration.",
+  "act": 1
+ },
+ {
+  "name": "Deshar",
+  "text": "Find the Final Letter on Lailuma’s body and return it to Shambrin for 2 passive points.",
+  "act": 1
+ },
+ {
+  "name": "Spires of Deshar",
+  "text": "Activate the Sisters of Garukhan shrine for +10% Lightning Resistance.",
+  "act": 1
+ },
+ {
+  "name": "Jungle Ruins",
+  "text": "Defeat Mighty Silverfist for 2 passive points.",
+  "act": 2
+ },
+ {
+  "name": "Venom Crypts",
+  "text": "Bring Corpse-snake Venom to Servi for The Slithering Dead. Choose and drink one draught. Clarity gives 25% increased mana regeneration, Stone gives 25% increased stun threshold, and Veil gives 30% increased elemental ailment threshold.",
+  "act": 2
+ },
+ {
+  "name": "Azak Bog",
+  "text": "Defeat Ignagduk, the Bog Witch and use the Gemrot Skull for 30 Spirit.",
+  "act": 2
+ },
+ {
+  "name": "Jiquani’s Machinarium",
+  "text": "Defeat Blackjaw, the Remnant and use the Flame Core for +10% Fire Resistance.",
+  "act": 2
+ },
+ {
+  "name": "Aggorat",
+  "text": "Offer the Sacrificial Heart at the Blood Sacrifice altar using the Sacrificial Dagger for 2 passive points.",
+  "act": 2
+ },
+ {
+  "name": "Journey’s End",
+  "text": "Complete Dark Mists by defeating Omniphobia, Fear Manifest and returning to Tujen for 2 passive points.",
+  "act": 3
+ },
+ {
+  "name": "Eye of Hinekora",
+  "text": "Pay respects at Navali’s Rest in the Silent Hall for 5% increased maximum Mana.",
+  "act": 3
+ },
+ {
+  "name": "Halls of the Dead · Tawhoa’s Test",
+  "text": "Choose +5 Dexterity or +5% Lightning Resistance.",
+  "act": 3
+ },
+ {
+  "name": "Halls of the Dead · Tasalio’s Test",
+  "text": "Choose +5 Intelligence or +5% Cold Resistance.",
+  "act": 3
+ },
+ {
+  "name": "Halls of the Dead · Ngamahu’s Test",
+  "text": "Choose +5 Strength or +5% Fire Resistance.",
+  "act": 3
+ },
+ {
+  "name": "Halls of the Dead · Trial of the Ancestors",
+  "text": "Defeat Yama the White, bring the Silver Coin to Navali and use the Tattoo of Hinekora for 2 passive points.",
+  "act": 3
+ },
+ {
+  "name": "Abandoned Prison",
+  "text": "Visit the Goddess of Justice in the chapel. Choose 30% increased Life or Mana recovery from flasks.",
+  "act": 3
+ },
+ {
+  "name": "Whakapanu Island",
+  "text": "Defeat the Great White One and return the Shark Fin to Kaimana for Tribal Medicine. Choose one lesson. Kaom gives 30% increased armour, evasion and energy shield. Rakiata applies 15% of armour to elemental damage, gives deflection equal to 12% of evasion and starts ES recharge 12% faster.",
+  "act": 3
+ },
+ {
+  "name": "The Cisterns",
+  "text": "Clear the waterwheel nests for Restoring the Supply, return to Elwynian and drink the Mysterious Vial for 5% increased maximum Life.",
+  "act": 4
+ },
+ {
+  "name": "Grand Arena",
+  "text": "Defeat Thrax, collect Veronica and turn in Dear Veronica for 2 passive points.",
+  "act": 4
+ },
+ {
+  "name": "Blighted Crypt",
+  "text": "Destroy the Heart of the Blight, defeat the Blighted Revulsion and use the Gemcrust Skull for 40 Spirit.",
+  "act": 4
+ },
+ {
+  "name": "Den of Pleasure",
+  "text": "Defeat Armando, the Showman in the Theater of Flesh for 2 passive points.",
+  "act": 4
+ },
+ {
+  "name": "Oriana’s Dream",
+  "text": "Defeat Oriana, the Fractured for 2 passive points. Wait for the book to drop before leaving.",
+  "act": 5
+ },
+ {
+  "name": "Nexus of Nightmare",
+  "text": "Defeat the Beast and finish The Edge of Oblivion with Doryani for 2 passive points. Check your inventory for the book.",
+  "act": 5
+ },
+ {
+  "name": "Olroth’s Boon",
+  "text": "1 passive point.",
+  "act": 6
+ },
+ {
+  "name": "Uhtred’s Boon",
+  "text": "10 Spirit.",
+  "act": 6
+ },
+ {
+  "name": "Vorana’s Boon",
+  "text": "+5% to all elemental resistances.",
+  "act": 6
+ },
+ {
+  "name": "Medved’s Boon",
+  "text": "5% increased maximum Life and Mana.",
+  "act": 6
+ }
+];
+const $=x=>document.getElementById(x), names=['Fire','Cold','Lightning'], stages=['Act 1','Act 2','Act 3','Act 4','Act 5','Act 6','Endgame'];
+const key='poe2.workbench.rewards.v1.'+(new URLSearchParams(location.search).get('build')||'standalone'), baseline=[0,0,0], fresh=()=>({stage:0,goal:75,base:null,done:{},choices:{},tab:0});
+let received=false;
+let s=fresh();
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+const safe=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const choice={
+  'Valley of the Titans':['Kabala Clan','Sun Clan'],
+  'Venom Crypts':['Clarity','Stone','Veil'],
+  'Tawhoa’s Test':['+5 Dexterity','+5% Lightning resistance'],
+  'Tasalio’s Test':['+5 Intelligence','+5% Cold resistance'],
+  'Ngamahu’s Test':['+5 Strength','+5% Fire resistance'],
+  'Abandoned Prison':['Life recovery','Mana recovery'],
+  'Whakapanu Island':['Kaom’s Lesson','Rakiata’s Lesson']
+};
+data.forEach((q,id)=>{
+ q.id=id;q.opts=choice[q.name.split(' · ').pop()];
+ q.points=+(q.text.match(/(\d+) passive point/i)?.[1]||0);
+ q.spirit=+(q.text.match(/(\d+) Spirit/i)?.[1]||0);
+ q.res=names.map(n=>q.name==='Vorana’s Boon'?5:q.text.includes(n+' Resistance')?(q.opts?5:10):0);
+ q.type=q.points?'Passive points':q.spirit?'Spirit':q.res.some(Boolean)?'Resistance':'';
+ q.tag=q.points?'+'+q.points+' passive':q.spirit?'+'+q.spirit+' Spirit':q.opts?'Choice':q.type;
+});
+function claimed(q){return s.done[q.id]&&(!q.opts||q.opts.includes(s.choices[q.id]))}
+function bonus(act){return names.map((n,i)=>data.reduce((sum,q)=>sum+(q.act<=act&&claimed(q)&&(!q.opts||s.choices[q.id].includes(n+' resistance'))?q.res[i]:0),0))}
+function values(act){const b=bonus(act);return (s.base||baseline).map((v,i)=>v+b[i]-10*act)}
+const total=k=>data.reduce((v,q)=>v+(claimed(q)?q[k]:0),0);
+$('stage').innerHTML=stages.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');
+document.querySelector('.numbers').innerHTML=names.map((n,i)=>'<label>'+n+' %<input required type="number" id="res'+i+'" min="-200" max="999"></label>').join('');
+function forecast(){
+ const next=Math.min(6,s.stage+1), now=values(s.stage), after=values(next), gap=after.map(v=>Math.max(0,s.goal-v));
+ const col=next===s.stage?'Current':stages[next];
+ const row=(v,i)=>'<tr><td>'+names[i]+'</td><td>'+v+'%</td>'+(next===s.stage?'':'<td>'+after[i]+'%</td>')+'<td class="'+(gap[i]?'warn':'ok')+'">'+(gap[i]?'+'+gap[i]+'%':'Met')+'</td></tr>';
+ const need=gap.map((x,i)=>[x,names[i]]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+ $('forecast').innerHTML='<table><thead><tr><th>Element</th><th>Now</th>'+(next===s.stage?'':'<th>'+col+'</th>')+'<th>Gap</th></tr></thead><tbody>'+now.map(row).join('')+'</tbody></table><div id="hint">'+(need.length?'For '+stages[next]+', prioritise '+need.map(([x,n])=>'+'+x+'% '+n.toLowerCase()).join(', ')+' to reach '+s.goal+'% each.':'You meet your '+s.goal+'% target in '+stages[next]+' with these rewards.')+'</div>';
+ $('base').textContent=(s.base?'Using your character sheet.':received?'Using the selected PoB snapshot. Count only missing bonuses.':'Starting from zero. Enter your uncapped resistances.')+' Current penalty '+(s.stage?'−'+10*s.stage:'0')+'%.';
+ now.forEach((v,i)=>$('res'+i).value=v);
+}
+function render(){
+ $('stage').value=s.stage;$('goal').value=s.goal;
+ $('summary').innerHTML=[['Claimed',data.filter(claimed).length,data.length],['Passives',total('points'),25],['Spirit',total('spirit'),110]].map(([k,v,m])=>'<section class="card"><small>'+k+'</small><div class="value">'+v+' <span>/ '+m+'</span></div><progress aria-label="'+k+'" max="'+m+'" value="'+v+'"></progress></section>').join('');
+ $('tabs').innerHTML=['All',...stages].map((x,i)=>'<button data-act="'+(i-1)+'" class="'+(s.tab===i-1?'active':'')+'" aria-pressed="'+(s.tab===i-1)+'">'+x+'</button>').join('');
+ let last=-1;
+ const kind=$('kind').value;
+ $('rewards').innerHTML=data.filter(q=>(s.tab===-1||s.tab===q.act)&&(!kind||q.type===kind||(kind==='Choices'&&q.opts))&&(!$('missing').checked||!claimed(q))).map(q=>{
+ const heading=last!==q.act&&s.tab===-1?'<h3>'+stages[q.act]+'</h3>':'';last=q.act;
+ const opts=q.opts?'<select aria-label="Choice for '+safe(q.name)+'" data-choice="'+q.id+'"><option value="">Select reward…</option>'+q.opts.map(o=>'<option '+(s.choices[q.id]===o?'selected':'')+'>'+safe(o)+'</option>').join('')+'</select>':'';
+ return heading+'<div class="quest '+(claimed(q)?'done':'')+'"><label><input type="checkbox" data-id="'+q.id+'" '+(s.done[q.id]?'checked':'')+'><strong>'+safe(q.name)+'</strong><span class="tag">'+q.tag+'</span></label><p>'+safe(q.text)+'</p>'+opts+(s.done[q.id]&&!claimed(q)?'<p class="warn">Select a choice to count this reward.</p>':'')+'</div>';
+ }).join('')||'<p>No matching rewards in this view. Try All or change the filter.</p>';
+ forecast();
+ if(parent!==window&&location.protocol==='http:')parent.postMessage({type:'rewards',bonus:stages.map((_,i)=>bonus(i))},location.origin);
+ try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent='Saved in this browser'}catch{$('save').textContent='Session only · storage unavailable'}
+}
+$('tabs').onclick=e=>{if(e.target.dataset.act){s.tab=+e.target.dataset.act;render()}};
+$('stage').onchange=e=>{s.stage=+e.target.value;s.tab=s.stage;render()};
+$('goal').onchange=e=>{s.goal=+e.target.value;render()};
+$('kind').onchange=$('missing').onchange=render;
+$('rewards').onchange=e=>{
+ const {id,choice}=e.target.dataset;
+ if(id!==undefined)s.done[id]=e.target.checked;
+ if(choice!==undefined){s.choices[choice]=e.target.value;s.done[choice]=!!e.target.value}
+ render();
+};
+$('edit').onsubmit=e=>{e.preventDefault();const b=bonus(s.stage);s.base=names.map((_,i)=>+$('res'+i).value+10*s.stage-b[i]);render()};
+$('restore').onclick=()=>{s.base=null;render()};
+$('reset').onclick=()=>{if(confirm('Clear all tracked rewards, choices and custom resistances?')){s=fresh();$('kind').value='';$('missing').checked=false;render()}};
+const box=document.querySelector('textarea');
+$('share').onclick=()=>{
+ box.value=['Workbench • '+stages[s.stage]+' • '+(s.base?'character sheet':'PoB estimate'),'Fire / cold / lightning (uncapped) '+values(s.stage).join(' / ')+'%','Goal '+s.goal+'% each. '+$('hint').textContent,'Tracked rewards across all acts: '+total('points')+' points, '+total('spirit')+' Spirit. Unchecked = unconfirmed.',...data.filter(claimed).map(q=>stages[q.act]+' · '+q.name+(q.opts?' — '+s.choices[q.id]:''))].join('\n');
+ $('copy').textContent='Copy text';$('notes').showModal();box.select()
+};
+$('copy').onclick=async()=>{box.select();try{await navigator.clipboard.writeText(box.value);$('copy').textContent='Copied'}catch{$('copy').textContent='Select text and copy manually'}};
+$('close').onclick=()=>$('notes').close();
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='baseline')return;
+ if(!Array.isArray(e.data.values)||e.data.values.length!==3||!e.data.values.every(Number.isFinite))return;
+ received=true;baseline.splice(0,3,...e.data.values);if(Number.isInteger(e.data.stage)&&e.data.stage>=0&&e.data.stage<=6)s.stage=s.tab=e.data.stage;render();
+});
+render();
+</script></html>
