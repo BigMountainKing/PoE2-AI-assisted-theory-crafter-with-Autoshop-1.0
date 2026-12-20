@@ -1,4 +1,4 @@
-name: Workbench checks
+name: Theory Crafter checks
 on:
   push:
   pull_request:

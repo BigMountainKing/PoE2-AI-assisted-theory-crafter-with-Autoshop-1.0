@@ -1,4 +1,4 @@
-# PoE2 Workbench
+# PoE2 AI assisted theory crafter with Autoshop 1.0
 
 Give an AI agent a Path of Building 2 export and a goal. It can inspect the character, test new gear and supports, compare enemy settings, and return a local HTML report and separate PoB files. The same calculations drive a local browser dashboard.
 
@@ -23,7 +23,7 @@ py theorycraft.py import-build spark -o work/builds/spark.xml
 py -m arena
 ```
 
-Open [the local dashboard](http://127.0.0.1:8754) or double-click **Launch Workbench.bat**. **Launch PoB.bat** opens the separate portable planner. Use `.\setup-pob.ps1 -HeadlessOnly` to skip desktop extraction. Both setup modes download the same archive. The service binds to loopback. Stop with Ctrl+C. Set `POE2_WORKBENCH_PORT` before launch to change the port.
+Open [the local dashboard](http://127.0.0.1:8754) or double-click **Launch Theory Crafter.bat**. **Launch PoB.bat** opens the separate portable planner. Use `.\setup-pob.ps1 -HeadlessOnly` to skip desktop extraction. Both setup modes download the same archive. The service binds to loopback. Stop with Ctrl+C. Set `POE2_WORKBENCH_PORT` before launch to change the port.
 
 ### Bring your own character
 
@@ -71,7 +71,7 @@ The report compares columns in input order and can hide unchanged stats. The ran
 
 ## Data and privacy
 
-- The default workflow works with local files after setup. It never needs another application’s saved login. An optional user-authorized character API and local listing-provider interface are described in [integrations](docs/integrations.md). Live listing discovery requires a provider. Manual ranking works without one.
+- The default workflow works with local files after setup. It never needs another application’s saved login. An optional user-authorized character API and local listing-provider interface are described in [integrations](docs/integrations.md). Autoshop 1.0 ranks items against your build. Live listing discovery requires a provider. Manual ranking works without one.
 - Put private inputs, generated XMLs, reports and experiments under `work/`. A report contains character stats, skill and support names. PoB share codes can contain the entire build, notes and import metadata. Review before sharing.
 - The dashboard snapshots original XMLs under `work/arena/`. Campaign selections, shopping plans and experiment history use browser storage on this origin. Keep this service on your own machine.
 - PoB's numbers depend on version, selected skill, configuration and weapon set. Distinguish sustained damage from a single hit or burst. Timings, overlap, uptime, immunity phases and market availability all need independent checks.

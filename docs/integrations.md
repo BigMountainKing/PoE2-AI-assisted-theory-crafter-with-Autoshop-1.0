@@ -11,7 +11,7 @@ py theorycraft.py character --file work/character.json -o work/builds/new-snapsh
 py theorycraft.py build-summary work/builds/new-snapshot.xml --json
 ```
 
-For maintainers with a registered public OAuth client, `character --name` makes one read-only request to `api.pathofexile.com/character/poe2/<name>`. Follow [GGG's API policy](https://www.pathofexile.com/developer/docs) and [OAuth documentation](https://www.pathofexile.com/developer/docs/authorization). The operator supplies `POE2_CLIENT_ID`, `POE2_CONTACT` and a short-lived `POE2_ACCESS_TOKEN` with `account:characters` through the local process environment. Use the registered client’s authorization flow. The workbench supplies no bundled credentials, token store or token renewal. Never send secrets through chat or command line arguments.
+For maintainers with a registered public OAuth client, `character --name` makes one read-only request to `api.pathofexile.com/character/poe2/<name>`. Follow [GGG's API policy](https://www.pathofexile.com/developer/docs) and [OAuth documentation](https://www.pathofexile.com/developer/docs/authorization). The operator supplies `POE2_CLIENT_ID`, `POE2_CONTACT` and a short-lived `POE2_ACCESS_TOKEN` with `account:characters` through the local process environment. Use the registered client’s authorization flow. The application supplies no bundled credentials, token store or token renewal. Never send secrets through chat or command line arguments.
 
 ```powershell
 py theorycraft.py character --name "CharacterName" -o work/builds/second-snapshot.xml
@@ -23,7 +23,7 @@ Each snapshot is written once. Select the correct socket group after import. The
 
 The default **Gear** workflow accepts item text from the [official trade site](https://www.pathofexile.com/trade2) or PoB, and JSON such as [the ring samples](../examples/rings.json). No remote market provider is included or enabled by default.
 
-An operator with their own permitted listing source can connect it with `POE2_TRADE_ADAPTER`. Use an absolute path to a trusted local Python script that you reviewed. Restart the workbench to expose the extra controls. The script executes as your user. Treat it as trusted code, separate from user-provided build data. The workbench passes the operator's environment except for `POE2_ACCESS_TOKEN`. Keep any secrets out of build files, provider output and logs.
+An operator with their own permitted listing source can connect it with `POE2_TRADE_ADAPTER`. Use an absolute path to a trusted local Python script that you reviewed. Restart the dashboard to expose the extra controls. The script executes as your user. Treat it as trusted code, separate from user-provided build data. The application passes the operator's environment except for `POE2_ACCESS_TOKEN`. Keep any secrets out of build files, provider output and logs.
 
 The interface sends one UTF-8 JSON document on standard input and expects a UTF-8 JSON object on standard output. The paths below identify logical operations to the adapter. The adapter chooses its data source. It must enforce its own permissions, quotas and backoff.
 

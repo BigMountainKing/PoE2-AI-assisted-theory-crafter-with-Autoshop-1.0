@@ -1,4 +1,4 @@
-"""Path of Exile 2 theorycrafting workbench."""
+"""PoE2 AI assisted theory crafter with Autoshop 1.0"""
 
 import argparse
 import sys

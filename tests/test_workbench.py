@@ -123,7 +123,7 @@ class WorkbenchTest(unittest.TestCase):
                 self.assertEqual(request("/api/status",Host="foreign.invalid")[0],403)
                 self.assertEqual(request("/work/secret.xml")[0],404)
                 self.assertEqual(request("/campaign.html?build=test")[0],200)
-                self.assertIn(b"Workbench",request("/")[1])
+                self.assertIn(b"<title>PoE2 AI assisted theory crafter with Autoshop 1.0</title>",request("/")[1])
             finally:
                 httpd.shutdown()
                 worker.join()

@@ -54,7 +54,7 @@ def fetch_character(name):
     try:
         conn.request("GET", "/character/poe2/" + quote(name, safe=""), headers={
             "Authorization": "Bearer " + token,
-            "User-Agent": f"OAuth {client}/1.0.0 (contact: {contact}) PoE2Workbench",
+            "User-Agent": f"OAuth {client}/1.0.0 (contact: {contact}) PoE2AITheoryCrafter",
         })
         response = conn.getresponse()
         if response.status != 200:

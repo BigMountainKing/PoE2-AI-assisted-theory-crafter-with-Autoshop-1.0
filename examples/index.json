@@ -2,28 +2,28 @@
   {
     "id": "minions",
     "name": "Raise Zombie and Contagion Infernalist",
-    "author": "Workbench",
+    "author": "PoE2 AI assisted theory crafter with Autoshop 1.0",
     "tree_version": "1.0",
     "notes": "Synthetic fixture for minion output and damage over time. For testing only."
   },
   {
     "id": "spark",
     "name": "Spark and Arc Stormweaver",
-    "author": "Workbench",
+    "author": "PoE2 AI assisted theory crafter with Autoshop 1.0",
     "tree_version": "1.0",
     "notes": "Minimal synthetic fixture. For testing only."
   },
   {
     "id": "slam",
     "name": "Rolling Slam and Earthshatter Titan",
-    "author": "Workbench",
+    "author": "PoE2 AI assisted theory crafter with Autoshop 1.0",
     "tree_version": "1.0",
     "notes": "Minimal synthetic fixture. For testing only."
   },
   {
     "id": "bow",
     "name": "Lightning Arrow and Lightning Rod Deadeye",
-    "author": "Workbench",
+    "author": "PoE2 AI assisted theory crafter with Autoshop 1.0",
     "tree_version": "1.0",
     "notes": "Minimal synthetic fixture. For testing only."
   }

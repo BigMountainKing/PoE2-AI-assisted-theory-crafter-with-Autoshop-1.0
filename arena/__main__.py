@@ -83,13 +83,13 @@ if __name__=='__main__':
         import urllib.request
         try:
             with urllib.request.urlopen(URL,timeout=2) as reply:
-                if b'Workbench' in reply.read(1024):
+                if b'<title>PoE2 AI assisted theory crafter with Autoshop 1.0</title>' in reply.read(1024):
                     webbrowser.open(URL)
                     sys.exit(0)
         except OSError:pass
         print('Port in use. If already running, open',URL)
         sys.exit(1)
-    print('PoE2 Workbench',URL,'- Ctrl+C to stop',flush=True)
+    print('PoE2 AI assisted theory crafter with Autoshop 1.0',URL,'- Ctrl+C to stop',flush=True)
     if '--no-browser' not in sys.argv:webbrowser.open(URL)
     try:server.serve_forever()
     except KeyboardInterrupt:pass

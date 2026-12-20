@@ -45,7 +45,7 @@ table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text
 th,td{padding:9px;border-top:1px solid #294351;white-space:nowrap}th:first-child{text-align:left;position:sticky;left:0;background:#10232f}
 td em{display:block;font-size:.8em;font-style:normal;color:#94d7ed}label{cursor:pointer}
 #diff:checked~details tr.same{display:none}article{padding:8px 16px;overflow-wrap:anywhere;border-left:3px solid #4d998f;margin:12px 0}
-</style><main><small>PoE2 Workbench · ''', escape(title), '</small><h1>Build comparison</h1>',
+</style><main><small>PoE2 AI assisted theory crafter with Autoshop 1.0 · ''', escape(title), '</small><h1>Build comparison</h1>',
             '<p>Column 1 is the baseline. Deltas show the numerical change. Check active skills, enemy settings and conditional effects before comparing DPS.</p>']
     for i,(meta,stats,config) in enumerate(rows,1):
         skill = next(g for g in meta["groups"] if g["id"]==meta["skill"])

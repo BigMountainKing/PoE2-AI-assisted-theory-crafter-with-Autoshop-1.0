@@ -225,7 +225,7 @@ function empty(message=''){
     <p>Save a Path of Building 2 XML in <code>work/builds/</code> or the portable planner’s <code>Builds</code> folder. Then select <b>Reload files</b>.</p>
     <p>To try the included example, run this command from the repository after installing PoB.</p>
     <pre>py theorycraft.py import-build spark --output work/builds/spark.xml</pre>
-    <p>The workbench reads local files. You can experiment without modifying the original save.</p>
+    <p>The dashboard reads local files. You can experiment without modifying the original save.</p>
   </div>`;
 }
 
