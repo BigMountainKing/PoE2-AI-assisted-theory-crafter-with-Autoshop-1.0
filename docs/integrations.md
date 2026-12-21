@@ -1,8 +1,26 @@
-# Optional integrations
+# PoE2 connections
 
-PoB XML import, local ranking and the dashboard work without an account connection. This repository never opens a PoB settings file or reuses another application's OAuth client.
+## Signed-in PoB 2
 
-## Character import
+For setup, follow [the first-run instructions](../README.md#start-here-if-you-are-the-ai-agent). The player signs in once in the project's portable PoB 2 and leaves a build open. The agent uses that authenticated session for read-only PoE2 trade API searches. PoB handles authorization and rate limits. No additional provider, browser shopping or separate character API client is needed for this workflow.
+
+```powershell
+py theorycraft.py pob-trade --status
+py theorycraft.py pob-trade --slot Boots --price 1 --currency divine --move 30 --limit 10 --output work/boots.json
+```
+
+- `--status` reports the game, market, mode and, in `pob` mode, the session. It reads the public league list by default. Only a successful search verifies API access. The second command is an example with a one-Divine ceiling, not a purchase. Use a fresh output filename. A result with `saved: 0` creates no file.
+- Omit `--league` for the current softcore challenge league. Autoshop checks the [live PoE2 trade league list](https://www.pathofexile.com/api/trade2/data/leagues) and excludes permanent, hardcore, SSF and Ruthless markets. If the result is ambiguous or offline, supply `--league "Exact league name"`. A prior search always refreshes in its original market. The bootstrap accepts the same choice as `-League`.
+- `offline` means the project cannot see its Autoshop window. Run **Launch Autoshop.bat** or the first-run command. Open a build and keep the window responsive. An ordinary standalone PoB or headless install does not serve requests. For `sign-in-required`, use **Import/Export Build → Authorize with Path of Exile**. If trade access expires, check **Items → Trade for these items** and authorize there when prompted. If rate limited, let PoB finish its cooldown.
+- `mode: demo` or `mode: adapter` means an explicit override is active. Start a fresh shell without `POE2_TRADE_ADAPTER` for signed-in PoB. For a manual fallback, add `--pob-url` and omit `--output`. Paste the returned string into **Paste trade URL here** for the correct slot in PoB's Trader, then click **Price Item**. This command only creates a query. PoB chooses price or weighted sorting.
+
+### How the connection works
+
+The [launcher](../arena/pob_bridge.py) checks the SHA-256 of the project's pinned portable PoB 2 v0.26.0 entry script. It temporarily adds the [Autoshop extension](../arena/pob_bridge.lua) to that copy of `Launch.lua` and restores the original on normal exit if untouched. The extension only runs under the Autoshop launcher. If the launcher was interrupted, reopen via Autoshop and close normally. An unexpected version or modified entry script stops setup. Preserve existing saves and use a fresh checkout for a clean installation.
+
+While the window is open, programs able to write to `work/pob-trade/` can request listing searches or fetch up to ten results per call. Use a private checkout. Requests expire after 60 seconds. PoB processes them through its Trader queue. A heartbeat reports the login state. The bridge excludes seller contact details and never exports authentication tokens. No public server is opened. Close the Autoshop PoB window to stop access. Keep `work/` and `vendor/` private.
+
+## Optional character API import
 
 The simplest workflow is to save the character in the desktop planner, then use `import-build` or **Reload files**. For a detailed [PoE2 Get Character](https://www.pathofexile.com/developer/docs/reference#characters) JSON response already available to the player, run the following.
 
@@ -27,7 +45,8 @@ Start with the [shopping playbook](shopping.md) for goals, budgets and selection
 | --- | --- |
 | Pasted items | In **Autoshop**, paste English tooltips from [trade](https://www.pathofexile.com/trade2) or PoB, or [candidate JSON](../examples/rings.json), then choose **Rank pasted gear**. No provider needed. |
 | Offline demonstration | [Demo provider](../examples/demo_provider.py) simulates two rings. All prices, fees and IDs are fictional. Never present demo results or links as purchase options. |
-| Live listings | Supply your own trusted Python adapter for a permitted listing source. No live provider ships with this project. The character API token does not enable shopping. |
+| Live listings (default) | [Signed-in PoB 2](#signed-in-pob-2) runs searches and fetches results for the CLI or dashboard. |
+| Alternative source | Set a trusted Python adapter only to override PoB. The optional character API token is separate. |
 
 ### Search, refresh and rank
 
@@ -73,17 +92,17 @@ Price order starts with `demo-10`. With the bundled Spark build and PoB v0.26.0,
 
 Match scores to offers by `id` for prices, fees, modifiers, links and check times. Exclude rows with `error` and flag unknown fees. A missing ID means the provider did not return it. A price alone cannot guarantee availability.
 
-For a real search, substitute the reviewed provider path, league, filters, build, skill, active slot, metric and file prefix. Confirm the provider's platform. Save the league alongside results. The example refreshes just one query. Group larger samples by `(league, slot, queryId)`, refresh shortlisted IDs in batches of 1–10, then rerank changed items. Use each row's query ID, especially for mixed searches. A `link` opens search results only when the provider supplies a compatible official query ID. The demo returns no trade links.
+For a real search through signed-in PoB, omit the demo environment variable. Set the player's filters, build, skill, active slot, metric and a fresh file prefix. Omit the league for automatic discovery and pass `result["league"]` when refreshing. Group larger samples by `(league, slot, queryId)`, refresh shortlisted IDs in batches of 1–10, then rerank changed items. Use each row's query ID, especially for mixed searches. A `link` opens search results only when the provider supplies a compatible official query ID. The demo returns no trade links.
 
 ### Dashboard and troubleshooting
 
-After setting the variable, start or restart `py -m arena` in the **same shell**. From another terminal, check the running server at its displayed port.
+After signing in through Autoshop, start `py -m arena` or reload the dashboard. If using an explicit adapter, restart the server in the same shell as the override. From another terminal, check the running server at its displayed port.
 
 ```powershell
 Invoke-RestMethod -Uri 'http://127.0.0.1:8754/api/status'
 ```
 
-- `trade: false` means paste-only mode. `trade: true` means a path was configured. Check `demo` before interpreting any prices. If true, the server is using the bundled simulation. Otherwise, verify the provider with a small query. To disable it, stop the server, run `Remove-Item Env:POE2_TRADE_ADAPTER` and relaunch.
+- `trade: false` means paste-only mode. `trade: true` means PoB reports a session or an adapter is configured. Check `demo` before interpreting any prices. If true, the server is using the bundled simulation. Otherwise, verify with a small query. To disable the override, stop the server, run `Remove-Item Env:POE2_TRADE_ADAPTER` and relaunch.
 - The dashboard sends the same search and refresh objects to `POST /api/trade`. Use the exact local origin as the `Origin` header, `Content-Type: application/json` and a JSON object smaller than 1,200,000 bytes. A 403 signals a host, origin or content-type mismatch. For a 400, read the JSON `error`.
 - **Provider unavailable** can mean a failed process, timeout, excessive output or invalid JSON. Check configuration and provider quotas before retrying. Fall back to pasted items when the source is unavailable. Distinguish a failed query from a successful query with zero matches.
 
@@ -93,7 +112,7 @@ The [query builder](../arena/trade.py) requests rare, `securable` items. To insp
 
 | Fields | Meaning |
 | --- | --- |
-| `league`, `slot`, `category`, `preset` | Set the league explicitly. Weapon slots default to bow and quiver. Specify e.g. `Weapon 1`, `weapon.wand`, `dps` for a wand. Use `cheap` for lowest price. |
+| `league`, `slot`, `category`, `preset` | Omit the league for the current PoE2 market. Weapon slots default to bow and quiver. Specify e.g. `Weapon 1`, `weapon.wand`, `dps` for a wand. Use `cheap` for lowest price. |
 | `price`, `currency`, `limit` | Maximum per item in `exalted`, `chaos`, `divine`, `regal` or `alchemy`. Default 10 exalted. Limit 1–100, default 20. Check gold and total budget separately. |
 | `minLevel`, `level`, `str`, `dex`, `int` | Minimum and maximum **required** level (1–100), plus optional maximum attribute requirements. Recheck after removing the old item. |
 | `base`, `minDps`, `life`, `resist`, `chaosRes`, `move` | Base type, weapon DPS floor and optional minimum life, total elemental resistance, chaos resistance and movement speed. Total resistance can hide a shortfall in one element. |

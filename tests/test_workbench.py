@@ -118,7 +118,10 @@ class WorkbenchTest(unittest.TestCase):
                         conn.close()
                 self.assertEqual(request("/api/builds"),(200,b'[]'))
                 with patch.dict(os.environ, POE2_TRADE_ADAPTER=""):
-                    self.assertEqual(json.loads(request("/api/status")[1]), {"trade": False, "demo": False})
+                    for state in ("offline", "sign-in-required", "authenticated"):
+                        with patch.object(server, "pob_status", return_value=state):
+                            self.assertEqual(json.loads(request("/api/status")[1]),
+                                             {"trade": state == "authenticated", "demo": False})
                 with patch.dict(os.environ, POE2_TRADE_ADAPTER=str(engine.ROOT / "examples/demo_provider.py")):
                     self.assertEqual(json.loads(request("/api/status")[1]), {"trade": True, "demo": True})
                 self.assertEqual(request("/api/build",b"{}")[0],403)

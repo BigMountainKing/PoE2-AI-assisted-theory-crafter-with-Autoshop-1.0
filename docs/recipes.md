@@ -17,7 +17,7 @@ Use the exact slot name printed for this build. For multiple replacements, start
 
 ## Rank many items
 
-Use the [shopping playbook](shopping.md) to build a shortlist and verify the purchase order. The [provider walkthrough](integrations.md#search-refresh-and-rank) includes runnable search and refresh requests.
+Use the [shopping playbook](shopping.md) to build a shortlist and verify the purchase order. Start with a [live PoE2 search through signed-in PoB](integrations.md#signed-in-pob-2). The [offline walkthrough](integrations.md#search-refresh-and-rank) includes runnable search and refresh requests.
 
 ```powershell
 py theorycraft.py rank bow --skill 1 --secondary 2 --slot "Weapon 1" --metric rod --items work/bows.json --enemy boss --distance 2

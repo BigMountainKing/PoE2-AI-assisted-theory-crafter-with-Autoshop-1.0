@@ -254,7 +254,7 @@
     const pair = [["exalted","Exalted"],["divine","Divine"],["chaos","Chaos"],["regal","Regal"],["alchemy","Alchemy"]];
     const saved = state.wishlist;
     const queryText = snapshot?.local ? `${snapshot.payload.slot} · ${snapshot.rows.length} local items` : snapshot
-      ? `${snapshot.payload.slot} · ${snapshot.payload.category||""} · Lv ${snapshot.payload.minLevel||1}–${snapshot.payload.level} · ${snapshot.searches?"mixed search":format(snapshot.total)+" listings"} · ${snapshot.rows.length} loaded · ${time(snapshot.checked)}` : "";
+      ? `${snapshot.payload.league||""} · ${snapshot.payload.slot} · ${snapshot.payload.category||""} · Lv ${snapshot.payload.minLevel||1}–${snapshot.payload.level} · ${snapshot.searches?"mixed search":format(snapshot.total)+" listings"} · ${snapshot.rows.length} loaded · ${time(snapshot.checked)}` : "";
     container.innerHTML = `<div class="arena-shop">
       ${demo?`<section><h3>Offline demo · fictional offers</h3>
         <p>Use Spark and Ring 1. Select <b>Search trade</b> below to compare two Iron Rings by Life.
@@ -303,7 +303,7 @@
           ${categories[state.slot]?`<label>Item category<select data-field="category">${options(categories[state.slot],state.category)}</select></label>`:""}
           <label>Search preset<select data-field="preset">${options(currentPresets(),state.preset)}</select></label>
           ${input("price","Max item price")}
-          ${input("league","League","","text")}
+          ${input("league","League",demo?"Demo":"Current softcore trade league","text")}
           ${input("base","Base type (optional)","","text")}
           <label>Listings to test (1–100)<input data-field="limit" type="number" min="1" max="100" step="1" value="${esc(state.limit)}"></label>
           ${input("minLevel","Min required level","Any")}
@@ -322,7 +322,7 @@
         </div></details>
         <div class="shop-line"><button class="primary" data-action="search" ${busy?"disabled":""}>Search trade</button>
           <span class="shop-quiet">Securable rare items. Blank level and bow Dexterity use your character. Other blank filters are unrestricted.</span></div>
-      </section>`:`<p class="shop-quiet">Live trade is off. Paste items above to rank them locally. For a practice search or to connect a listing provider, see <code>docs/shopping.md</code> in your project folder.</p>`}
+      </section>`:`<p class="shop-quiet">Open Launch Autoshop.bat, sign in to PoB 2 under Items → Trade for these items, then reload this page. You can also paste items above to rank them locally.</p>`}
       ${notice ? `<p role="status" class="shop-quiet">${esc(notice)}</p>` : ""}
       ${snapshot ? `<section><h3>Results</h3>
         <div class="shop-line"><span class="shop-quiet">${esc(queryText)}</span>
@@ -363,7 +363,6 @@
   }
   async function runSearch() {
     const stats = build?.stats || {};
-    if(!state.league.trim()) throw Error("Enter the current league.");
     if(!state.price)throw Error("Set a maximum item price.");
     const payload = Object.fromEntries(["slot","category","preset","league","price","currency","base","level","minLevel","minDps","dex","str","int","life","resist","chaosRes","move","limit"].map(k=>[k,state[k]]));
     payload.level = payload.level || build?.level || 100;
@@ -373,6 +372,7 @@
     project=false;
     if(!payload.category)delete payload.category;
     const result = await window.api("/api/trade",payload);
+    payload.league = result.league;
     ranking = null;
     state.snapshot = {...result, payload, rows:result.rows.map(row=>({...row,league:payload.league}))};
     notice = result.rows.length ? "Results saved locally." : demo ? "Choose Demo league, Ring 1, Lowest price and 2 Exalted. Clear additional filters." : "No listings found for this search.";

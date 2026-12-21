@@ -1,12 +1,37 @@
-# PoE2 AI assisted theory crafter with Autoshop 1.0
+# Path of Exile 2 (PoE2) AI Theory Crafter with Autoshop
 
-Give an AI agent a Path of Building 2 export and a goal. It can inspect the character, test new gear and supports, compare enemy settings, and return a local HTML report and separate PoB files. The same calculations drive a local browser dashboard.
+**Give your AI agent this GitHub link and say “Pull this repo and implement the features.”** On 64-bit Windows the agent sets up Path of Building 2 (PoB), helps you sign in, imports your build, then explains what it sees. Live searches use your signed-in PoB window and the current **PoE2 softcore trade league** unless you specify another league.
 
 This is an unofficial community project. It is not affiliated with or endorsed by Grinding Gear Games.
 
-## Start with an agent
+## Start here if you are the AI agent
 
-Clone this repository, open it in an agent workspace and give the agent a request like this.
+Treat an installation request as permission to set up and verify the existing tools locally. Follow [AGENTS.md](AGENTS.md) even if the player only sent this link. Use a Windows terminal in the checkout. Preserve an existing checkout and its private saves. If you only have a web chat, explain that installation requires an agent with access to the player's computer.
+
+1. Clone this repository if needed. Read [AGENTS.md](AGENTS.md). Run the first command below. It finds 64-bit Python 3.11+ or installs Python 3.12 for this user with WinGet, installs the pinned portable PoB 2 and calculator, checks a known calculation and opens PoB with Autoshop. Allow about 422 MB for the PoB download. Node is only for developer tests.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\bootstrap.ps1
+```
+
+2. Read the JSON. If the player already provided a build, pass `-BuildSource "path-or-pobb.in-link"` on the command. Otherwise the agent looks for a single saved player build. If there are several, ask which one. If the player needs to sign in or import, walk them through **only the missing steps**.
+
+   - Open a build or choose **New** in the PoB window that just opened. Go to **Import/Export Build → Authorize with Path of Exile**. The player approves in their browser and returns to PoB. Never ask them to paste credentials into chat.
+   - For a new import, select the correct league and character. Click **Passive Tree and Jewels**, then **Items and Skills**. Save the build in the default Builds folder. Leave PoB open. With a supplied export the player can skip importing again.
+
+3. After the player finishes, run the verification command. Repeat any explicit `-BuildSource` or `-League` option. The tool saves a separate snapshot, calculates the active skill and defences, looks up the current PoE2 trade league and tests a read-only search for one offer. It never buys or whispers.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\bootstrap.ps1 -Verify
+```
+
+4. **Lead with the player's build.** Use `build.impressions`, `stats` and `warnings` to explain the selected skill, one strength and the first issue worth testing. Then name the league, what passed, what still needs attention and what you can do next. Only report live access when `liveSearchVerified` is true. If `status` is `action-needed`, follow `next` and verify again. A local calculator test alone does not verify trade.
+
+For future sessions, use the same first command or **Launch Autoshop.bat**. See [the PoB connection guide](docs/integrations.md#signed-in-pob-2) for the local extension, sign-in and troubleshooting.
+
+## Ask about your build
+
+Once the agent has reviewed your character, describe your goal in your own words.
 
 > Read AGENTS.md. My build is in work/builds/current.xml. I keep dying in maps and have 20 exalted orbs. Compare my clear skill and boss skill separately. Test the most valuable changes first, preserve my resistance caps and attribute requirements, and show me the cost and tradeoffs. Leave the original unchanged.
 
@@ -14,13 +39,13 @@ Swap in any class, ascendancy, skill or budget. [Agent instructions](AGENTS.md) 
 
 ## Shop for upgrades
 
-Autoshop tests up to 100 items at a time against the player's actual build. Paste English item text or run the [offline shopping demo](docs/shopping.md#try-a-practice-search). Live searches need a [separately configured listing provider](docs/integrations.md#listing-providers). The tool never buys anything.
+Autoshop tests up to 100 items at a time against your actual build. The AI uses the **PoE2 trade API through authenticated PoB**. No separate listing provider or browser shopping session is required. The [shopping playbook](docs/shopping.md) also covers pasted English item text and the [offline shopping demo](docs/shopping.md#try-a-practice-search).
 
 Give your agent this starting prompt and adjust the goals and budget.
 
-> Read AGENTS.md and docs/shopping.md. My PoB export is in work/builds/current.xml. I have 20 exalted orbs and 12,000 gold in total. Keep my weapons. Help me survive maps without sacrificing clear speed. Check the league, available listing source and my current equipment first. Test combinations in PoB, check requirements after each purchase and give me the best affordable first buy, a fallback and a table of remaining costs. If you cannot verify live offers, tell me which filters to use and rank the items I supply. Keep my original file unchanged.
+> I have one Divine Orb and 12,000 gold. Keep my weapons. Find a way to survive maps without sacrificing clear speed. Use signed-in PoB to check live offers. Test the finalists together and show the cheapest change that helps, a fallback and any drawbacks. Keep my original file unchanged.
 
-The [shopping playbook](docs/shopping.md) covers search presets, damage and defence checks, gold fees, sold listings and purchase order. Agents can also [search, refresh and rank with Python](docs/integrations.md#search-refresh-and-rank).
+Agents can [search through PoB](docs/integrations.md#signed-in-pob-2), then [refresh and rank with Python](docs/integrations.md#search-refresh-and-rank).
 
 ## Run locally
 
@@ -33,7 +58,7 @@ py theorycraft.py import-build spark -o work/builds/spark.xml
 py -m arena
 ```
 
-Open [the local dashboard](http://127.0.0.1:8754) or double-click **Launch Theory Crafter.bat**. **Launch PoB.bat** opens the separate portable planner. Use `.\setup-pob.ps1 -HeadlessOnly` to skip desktop extraction. Both setup modes download the same archive. The service binds to loopback. Stop with Ctrl+C. Set `POE2_WORKBENCH_PORT` before launch to change the port.
+Open [the local dashboard](http://127.0.0.1:8754) or double-click **Launch Theory Crafter.bat**. **Launch PoB.bat** opens the standalone planner. **Launch Autoshop.bat** enables the agent's trade connection. Use `.\setup-pob.ps1 -HeadlessOnly` for local calculations without desktop trade. Both setup modes download the same archive. The service binds to loopback. Stop with Ctrl+C. Set `POE2_WORKBENCH_PORT` before launch to change the port.
 
 ### Bring your own character
 
@@ -81,7 +106,7 @@ The report compares columns in input order and can hide unchanged stats. The ran
 
 ## Data and privacy
 
-- The default workflow works with local files after setup. It never needs another application’s saved login. An optional user-authorized character API and local listing-provider interface are described in [integrations](docs/integrations.md). Autoshop 1.0 ranks items against your build. Live listing discovery requires a provider. Manual ranking works without one.
+- Live listing requests run in the player's authenticated PoB session. PoB keeps the credentials. Closing the Autoshop PoB window ends this connection. Local comparisons still work offline. The [integration guide](docs/integrations.md) covers the separate optional character API and alternative providers.
 - Put private inputs, generated XMLs, reports and experiments under `work/`. A report contains character stats, skill and support names. PoB share codes can contain the entire build, notes and import metadata. Review before sharing.
 - The dashboard snapshots original XMLs under `work/arena/`. Campaign selections, shopping plans and experiment history use browser storage on this origin. Keep this service on your own machine.
 - PoB's numbers depend on version, selected skill, configuration and weapon set. Distinguish sustained damage from a single hit or burst. Timings, overlap, uptime, immunity phases and market availability all need independent checks.

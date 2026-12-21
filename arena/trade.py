@@ -1,12 +1,15 @@
 """Build bounded trade searches and normalize their results for the local dashboard."""
+import json
 import re
 import time
 from datetime import datetime, timezone
+from http.client import HTTPException
 from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 from .sync import demo_provider, request_trade
 
-DEFAULT_LEAGUE = "Standard"
+LEAGUES_URL = "https://www.pathofexile.com/api/trade2/data/leagues"
 CATEGORY = {
     "Weapon 1": "weapon.bow", "Weapon 2": "armour.quiver",
     "Helmet": "armour.helmet", "Body Armour": "armour.chest",
@@ -35,11 +38,44 @@ def number(value, default, minimum, maximum):
     raise ValueError(f"Expected a number between {minimum} and {maximum}")
 
 
-def league_path(payload):
-    league = payload.get("league") or DEFAULT_LEAGUE
-    if not isinstance(league, str) or len(league) > 100 or not re.fullmatch(r"[\w .'-]+", league):
+def _current_league():
+    """Require a single non-permanent softcore trade market in the PoE2 realm."""
+    req = Request(LEAGUES_URL, headers={"Accept": "application/json", "User-Agent": "PoE2AITheoryCrafter/1.0"})
+    try:
+        with urlopen(req, timeout=10) as response:
+            data = json.loads(response.read(256 * 1024))
+    except (OSError, HTTPException, ValueError):
+        raise ValueError("Could not read trade leagues. Specify your league explicitly.") from None
+    rows = data.get("result") if isinstance(data, dict) else None
+    candidates = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if not isinstance(row, dict) or row.get("realm") != "poe2":
+                continue
+            name = row.get("id")
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError("Incomplete trade league data. Specify your league explicitly.")
+            if not re.search(r"\b(Standard|Hardcore|HC|SSF|Ruthless)\b", name, re.I):
+                candidates.add(name.strip())
+    if len(candidates) != 1:
+        raise ValueError("Cannot identify a single current PoE2 softcore league. Specify your league explicitly.")
+    return candidates.pop()
+
+
+def resolve_league(league=None, *, refresh=False):
+    """Return the raw market name. Never silently refresh in a different league."""
+    if league is None or (isinstance(league, str) and not league.strip()):
+        if refresh:
+            raise ValueError("Refresh requires the original search league.")
+        league = "Demo" if demo_provider() else _current_league()
+    if (not isinstance(league, str) or len(league) > 100 or league.strip() in ("", ".", "..")
+            or not re.fullmatch(r"[\w .'-]+", league)):
         raise ValueError("Invalid league name")
-    return quote(league, safe="")
+    return league.strip()
+
+
+def league_path(payload):
+    return quote(resolve_league(payload.get("league"), refresh=payload.get("action") == "refresh"), safe="")
 
 
 def stat_filter(key, value, weight=False, domain="explicit"):
@@ -219,7 +255,6 @@ def fetch_rows(ids, query_id, league, slot):
 
 
 def search(payload):
-    league = league_path(payload)
     slot = payload.get("slot") or "Weapon 1"
     if slot not in CATEGORY:
         raise ValueError("Unknown gear slot")
@@ -229,17 +264,21 @@ def search(payload):
         if not isinstance(ids, list) or not 1 <= len(ids) <= 10:
             raise ValueError("Provide between 1 and 10 listing IDs")
         query_id = checked_token(payload.get("queryId"), "query id")
-        rows = fetch_rows(ids, query_id, league, slot)
+        name = resolve_league(payload.get("league"), refresh=True)
+        rows = fetch_rows(ids, query_id, quote(name, safe=""), slot)
         return {"rows": rows, "missing": [i for i in ids if i not in {r["id"] for r in rows}],
-                "checked": timestamp()}
+                "checked": timestamp(), "league": name}
     if action != "search":
         raise ValueError("Unknown trade action")
     if slot=="Weapon 1" and payload.get("preset")=="mixed":
         if payload.get("category","weapon.bow") != "weapon.bow":
             raise ValueError("Mixed search requires a bow")
-        return mixed_bows(payload,league)
+        name = resolve_league(payload.get("league"))
+        return {**mixed_bows(payload, quote(name, safe="")), "league": name}
     query = make_query(payload)
     limit = int(number(payload.get("limit"), 20, 1, 100))
+    name = resolve_league(payload.get("league"))
+    league = quote(name, safe="")
     result = request_trade("search/poe2/" + league, query)
     query_id = checked_token(result["id"], "query id")
     ids = result.get("result", [])[:limit]
@@ -248,7 +287,7 @@ def search(payload):
         time.sleep(1.2)
         rows.extend(fetch_rows(ids[index:index + 10], query_id, league, slot))
     return {"queryId": query_id, "query": query, "link": trade_url(league, query_id),
-            "rows": rows, "total": result["total"], "checked": timestamp()}
+            "rows": rows, "total": result["total"], "checked": timestamp(), "league": name}
 
 
 def mixed_bows(payload, league):

@@ -1,4 +1,4 @@
-"""Optional, explicit imports. Never open PoB settings or obtain browser credentials."""
+"""Use signed-in PoB for listings. Character imports have a separate optional API."""
 import http.client
 import json
 import os
@@ -10,6 +10,8 @@ from urllib.parse import quote
 
 import builds
 import engine
+from . import pob_bridge
+from .pob_bridge import pob_status
 
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -19,11 +21,17 @@ def demo_provider():
     return bool(path) and Path(path).resolve() == Path(__file__).resolve().parents[1] / "examples/demo_provider.py"
 
 
+def trade_mode():
+    if not os.getenv("POE2_TRADE_ADAPTER"):
+        return "pob"
+    return "demo" if demo_provider() else "adapter"
+
+
 def request_trade(path, body=None):
-    """Call a user-configured local provider with a single read-only JSON request."""
+    """Use PoB's Trader unless the player explicitly selected an adapter."""
     adapter = os.getenv("POE2_TRADE_ADAPTER")
     if not adapter:
-        raise ValueError("No listing provider configured. Paste copied items for local ranking.")
+        return pob_bridge.request(path, body)
     script = Path(adapter)
     if not script.is_absolute() or script.suffix != ".py" or not script.is_file():
         raise ValueError("POE2_TRADE_ADAPTER must point to a trusted local Python script.")

@@ -4,7 +4,9 @@ Start with the player's problem. A faster clear skill, a larger hit on a boss an
 
 | What you have | Where to start |
 | --- | --- |
-| A fresh clone and no offers | [Try the offline demo](#try-a-practice-search) to check the setup. |
+| A fresh clone | [Install, import the player's build and verify PoB trade](../README.md#start-here-if-you-are-the-ai-agent). |
+| A signed-in PoB 2 window | [Search the current PoE2 league](integrations.md#signed-in-pob-2) with `py theorycraft.py pob-trade`. |
+| No account connection | [Try the offline demo](#try-a-practice-search) to check local ranking. |
 | In-game items, a trade page or a list from the player | [Rank copied items](#rank-copied-items). The calculator runs locally. |
 | A trusted listing provider | [Search, refresh and rank](integrations.md#search-refresh-and-rank) from Python or use **Find gear on trade** in the dashboard. |
 | A previous shopping list | [Recheck the plan](#when-a-listing-changes) against the latest equipment and remaining funds. |
@@ -55,7 +57,7 @@ Replace the example path, group and enemy settings. Use `slots` from **analyze**
 
 ## Search for useful candidates
 
-Use the [official trade page](https://www.pathofexile.com/trade2) in the correct market or a configured provider. If there is no accessible market, give the player the exact filters, then request candidate tooltips with prices, gold fees and source links. Never present a practice run, cached price or suggested stat target as an available listing.
+Search the PoE2 trade API through [signed-in PoB](integrations.md#signed-in-pob-2) first. Leave the league blank for the current softcore challenge league. Always record the resolved league. Use the player's explicit league when given. For comparable prices, keep the modifiers that drive value for that build, such as damage, attack speed and relevant skill levels. Leave out incidental light radius or reduced requirements unless the build depends on them. Check actual equip requirements on the finalists. If live access fails, explain the issue and use supplied offers. Never present a practice run, cached price or suggested stat target as an available listing.
 
 **Search order determines which items reach PoB.** A standard search takes the first requested IDs in provider order, up to 100, then fetches details in groups of ten. There may be fewer usable rows. **Highest DPS** can miss lower-DPS weapons with better modifiers for this skill. PoB only ranks the sample it receives.
 
