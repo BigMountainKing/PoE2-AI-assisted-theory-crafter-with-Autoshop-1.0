@@ -19,7 +19,7 @@ const put = (key,value) => {
   try {localStorage.setItem('poe2.'+key,JSON.stringify(value))}
   catch {ui('notice').textContent = 'Browser storage unavailable. Preferences may be lost.'}
 };
-let state, context={}, changes={}, snapshot='', busy=false, active='hero', liveTrade=false;
+let state, context={}, changes={}, snapshot='', busy=false, active='hero', liveTrade=false, demoTrade=false;
 const selected = () => state.preview || state.build;
 const dps = stats => stats.CombinedDPS ?? stats.TotalDPS;
 const hit = stats => stats.AverageDamage ?? stats.AverageHit;
@@ -156,7 +156,7 @@ function go(tab){
     render(ui('sim'),{...b,id:context.build,targetLabel:encounter()},state.preview?state.build:null);
     ui('sim').model=b;
   }
-  if(tab==='shop')window.renderShop(ui('shop'),b,state.build,{liveTrade,id:context.build});
+  if(tab==='shop')window.renderShop(ui('shop'),b,state.build,{liveTrade,demoTrade,id:context.build});
   if(tab==='campaign'){
     const frame=document.querySelector('iframe');
     frame.onload=()=>{
@@ -264,6 +264,7 @@ async function scan(){
     const [list,status]=await Promise.all([api('/api/builds'),api('/api/status').catch(()=>({}))]);
     files=list;
     liveTrade=status.trade===true;
+    demoTrade=status.demo===true;
   }catch(e){
     ui('notice').textContent=e.message;
   }finally{lock(false)}

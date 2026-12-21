@@ -17,9 +17,11 @@ Use the exact slot name printed for this build. For multiple replacements, start
 
 ## Rank many items
 
+Use the [shopping playbook](shopping.md) to build a shortlist and verify the purchase order. The [provider walkthrough](integrations.md#search-refresh-and-rank) includes runnable search and refresh requests.
+
 ```powershell
 py theorycraft.py rank bow --skill 1 --secondary 2 --slot "Weapon 1" --metric rod --items work/bows.json --enemy boss --distance 2
-py theorycraft.py rank spark --skill 1 --slot "Ring 1" --metric dps --items examples/rings.json
+py theorycraft.py rank spark --skill 1 --slot "Ring 1" --metric life --items examples/rings.json
 ```
 
 Supply a UTF-8 JSON array of one to 100 objects with unique `id` and English `raw` tooltip text. Blank-line-separated item tooltips also work in the CLI. A candidate can carry a local ID that links back to a separate price list. Ranking uses calculated stat changes. Filter the supplied sample by currency, total price, gold, league and platform before ranking. The result cannot establish that an item is still for sale.

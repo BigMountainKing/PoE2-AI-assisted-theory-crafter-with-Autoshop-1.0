@@ -12,6 +12,16 @@ Clone this repository, open it in an agent workspace and give the agent a reques
 
 Swap in any class, ascendancy, skill or budget. [Agent instructions](AGENTS.md) cover the analysis workflow, evidence and limitations. [More example tasks](docs/recipes.md) cover gear, passive trees, bossing and skill experiments. No AI subscription, model key or agent framework is required by this repository.
 
+## Shop for upgrades
+
+Autoshop tests up to 100 items at a time against the player's actual build. Paste English item text or run the [offline shopping demo](docs/shopping.md#try-a-practice-search). Live searches need a [separately configured listing provider](docs/integrations.md#listing-providers). The tool never buys anything.
+
+Give your agent this starting prompt and adjust the goals and budget.
+
+> Read AGENTS.md and docs/shopping.md. My PoB export is in work/builds/current.xml. I have 20 exalted orbs and 12,000 gold in total. Keep my weapons. Help me survive maps without sacrificing clear speed. Check the league, available listing source and my current equipment first. Test combinations in PoB, check requirements after each purchase and give me the best affordable first buy, a fallback and a table of remaining costs. If you cannot verify live offers, tell me which filters to use and rank the items I supply. Keep my original file unchanged.
+
+The [shopping playbook](docs/shopping.md) covers search presets, damage and defence checks, gold fees, sold listings and purchase order. Agents can also [search, refresh and rank with Python](docs/integrations.md#search-refresh-and-rank).
+
 ## Run locally
 
 Use 64-bit Windows with 64-bit Python 3.11 or newer for fresh calculations. The application uses the Python standard library. PowerShell setup downloads checksum-pinned [PoB Community for PoE2 v0.26.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0) and its headless wrappers. The release archive is about 422 MB. It stays under the ignored `vendor/` folder.

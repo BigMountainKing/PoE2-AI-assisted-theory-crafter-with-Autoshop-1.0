@@ -117,6 +117,10 @@ class WorkbenchTest(unittest.TestCase):
                     finally:
                         conn.close()
                 self.assertEqual(request("/api/builds"),(200,b'[]'))
+                with patch.dict(os.environ, POE2_TRADE_ADAPTER=""):
+                    self.assertEqual(json.loads(request("/api/status")[1]), {"trade": False, "demo": False})
+                with patch.dict(os.environ, POE2_TRADE_ADAPTER=str(engine.ROOT / "examples/demo_provider.py")):
+                    self.assertEqual(json.loads(request("/api/status")[1]), {"trade": True, "demo": True})
                 self.assertEqual(request("/api/build",b"{}")[0],403)
                 self.assertEqual(request("/api/build",b"x"*65536,Origin="https://foreign.invalid")[0],403)
                 self.assertEqual(request("/api/build",b"{}",Origin=server.URL)[0],400)

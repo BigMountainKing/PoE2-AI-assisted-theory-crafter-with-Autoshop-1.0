@@ -8,6 +8,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .model import dashboard, rank, list_builds
+from .sync import demo_provider
 
 HOST='127.0.0.1'
 PORT=int(os.environ.get('POE2_WORKBENCH_PORT', '8754'))
@@ -37,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         if route in ('/api/builds','/api/status'):
             if self.headers.get('Origin',URL)!=URL or self.headers.get('Sec-Fetch-Site','same-origin')=='cross-site':
                 return self.send_error(403)
-            result=list_builds() if route=='/api/builds' else {'trade':bool(os.environ.get('POE2_TRADE_ADAPTER'))}
+            result=list_builds() if route=='/api/builds' else {
+                'trade':bool(os.environ.get('POE2_TRADE_ADAPTER')), 'demo':demo_provider()}
             return self.send(json.dumps(result).encode())
         path=FILES.get(route)
         if not path or not path.is_file():

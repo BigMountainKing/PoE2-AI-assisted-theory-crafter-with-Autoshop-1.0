@@ -14,6 +14,11 @@ import engine
 MAX_BYTES = 16 * 1024 * 1024
 
 
+def demo_provider():
+    path = os.getenv("POE2_TRADE_ADAPTER")
+    return bool(path) and Path(path).resolve() == Path(__file__).resolve().parents[1] / "examples/demo_provider.py"
+
+
 def request_trade(path, body=None):
     """Call a user-configured local provider with a single read-only JSON request."""
     adapter = os.getenv("POE2_TRADE_ADAPTER")

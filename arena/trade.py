@@ -4,7 +4,7 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import quote
 
-from .sync import request_trade
+from .sync import demo_provider, request_trade
 
 DEFAULT_LEAGUE = "Standard"
 CATEGORY = {
@@ -188,6 +188,8 @@ def raw_item(item):
 
 
 def trade_url(league, query_id):
+    if demo_provider():
+        return None
     return f"https://www.pathofexile.com/trade2/search/poe2/{league}/{query_id}"
 
 

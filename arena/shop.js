@@ -20,7 +20,8 @@
   const defaults = {slot:"Helmet",preset:"defence",category:"",minLevel:"",minDps:"",
     league:"",price:"",currency:"exalted",gold:0,budget:0,base:"",level:"",dex:"",str:"",int:"",
     life:"",resist:"",chaosRes:"",move:"",limit:20,rankBy:"dps",snapshot:null};
-  let storageKey,state,project=false,liveTrade=false;
+  const demoDefaults={slot:"Ring 1",preset:"cheap",league:"Demo",price:2,budget:2,gold:800,limit:2,rankBy:"life"};
+  let storageKey,state,project=false,liveTrade=false,demo=false;
   let container,build,ownedBuild,busy=false,notice="",ranking=null;
   let localText="",localSlot="";
   const rankFields=[["dps","Primary DPS"],["hit","Primary average hit"],["life","Life"],["es","Energy shield"]];
@@ -178,7 +179,7 @@
     }
     const wish = state.wishlist.find(item => item.id === row.id);
     const checked = row.available === false ? "Listing unavailable" : "Available when checked";
-    const status = owned(row) ? "Equipped" : wish?.ownership === "owned" ? "Owned" : wish?.ownership === "bought" ? "Purchased" : checked;
+    const status = demo ? "Practice item" : owned(row) ? "Equipped" : wish?.ownership === "owned" ? "Owned" : wish?.ownership === "bought" ? "Purchased" : checked;
     const good = row.available !== false || owned(row) || wish?.ownership === "bought" || wish?.ownership === "owned";
     const requirements = Object.entries(row.requirements || {}).map(([k,v]) => esc(k) + " " + esc(v)).join(" · ");
     const props = Object.entries(row.properties || {}).filter(([k]) => !["Quality","Bow","Quiver"].includes(k)).map(([k,v]) => esc(k) + " " + esc(v)).join(" · ");
@@ -255,7 +256,19 @@
     const queryText = snapshot?.local ? `${snapshot.payload.slot} · ${snapshot.rows.length} local items` : snapshot
       ? `${snapshot.payload.slot} · ${snapshot.payload.category||""} · Lv ${snapshot.payload.minLevel||1}–${snapshot.payload.level} · ${snapshot.searches?"mixed search":format(snapshot.total)+" listings"} · ${snapshot.rows.length} loaded · ${time(snapshot.checked)}` : "";
     container.innerHTML = `<div class="arena-shop">
+      ${demo?`<section><h3>Offline demo · fictional offers</h3>
+        <p>Use Spark and Ring 1. Select <b>Search trade</b> below to compare two Iron Rings by Life.
+        Save one to your plan and refresh it to practise checking the price and gold fee.</p>
+        <small>This demo only supports Demo league rings sorted by Lowest price. It has its own shopping plan.</small></section>`:""}
       <section><h3>Compare equipment in PoB</h3>
+        <details><summary>How to choose an upgrade</summary>
+          <ol>
+            <li>Check the selected skill, enemy and weapon set. Rank one slot at a time.</li>
+            <li>Choose a metric that matches your goal. A higher weapon DPS can still lower your skill damage.</li>
+            <li>Preview a candidate and check attributes, resistances, mana and Spirit. Return to Autoshop to test the next slot against the preview.</li>
+            <li>Use <b>Return to file</b> to clear previews. Track prices and gold separately for pasted items.</li>
+          </ol>
+        </details>
         <p>Paste English item text from PoB or the game, or JSON containing an array of objects with a <code>raw</code> field. Use the same gear slot for every item in a batch. Each item needs a Rarity line.</p>
         <div class="shop-grid">
           <label>Replace slot<select data-local="slot">${options(build.slots.map(s=>[s,s]),localSlot)}</select></label>
@@ -266,7 +279,7 @@
         </label>
         <div class="shop-line">
           <button class="primary" data-action="local" ${busy||!localSlot?"disabled":""}>Rank pasted gear</button>
-          <a class="shop-link" target="_blank" rel="noopener noreferrer" href="https://www.pathofexile.com/trade2">Open PoE2 trade ↗</a>
+          ${demo?"":'<a class="shop-link" target="_blank" rel="noopener noreferrer" href="https://www.pathofexile.com/trade2">Open PoE2 trade ↗</a>'}
           <span class="shop-quiet">Previews never change the saved file. Confirm slot compatibility, requirements and socket effects in PoB.</span>
         </div>
       </section>
@@ -282,6 +295,9 @@
         ${saved.length ? `<div class="shop-rows">${saved.map(row=>rowHTML(row,true)).join("")}</div>` : "<p class='shop-quiet'>Save promising listings below to compare prices, fees and ownership.</p>"}
       </section>
       <section><h3>Find gear on trade</h3>
+        ${demo?"":`<p class="shop-quiet">The preset picks the sample. PoB ranks that sample against your current gear.
+          Max item price applies to each offer. Your plan tracks totals and gold separately.
+          Clear old filters when switching slots. Refresh saved offers before buying.</p>`}
         <div class="shop-grid">
           <label>Gear slot<select data-field="slot">${options(slots.map(s=>[s,slotLabel(s)]),state.slot)}</select></label>
           ${categories[state.slot]?`<label>Item category<select data-field="category">${options(categories[state.slot],state.category)}</select></label>`:""}
@@ -306,11 +322,11 @@
         </div></details>
         <div class="shop-line"><button class="primary" data-action="search" ${busy?"disabled":""}>Search trade</button>
           <span class="shop-quiet">Securable rare items. Blank level and bow Dexterity use your character. Other blank filters are unrestricted.</span></div>
-      </section>`:`<p class="shop-quiet">Live trade is off. You can still compare pasted gear locally.</p>`}
+      </section>`:`<p class="shop-quiet">Live trade is off. Paste items above to rank them locally. For a practice search or to connect a listing provider, see <code>docs/shopping.md</code> in your project folder.</p>`}
       ${notice ? `<p role="status" class="shop-quiet">${esc(notice)}</p>` : ""}
       ${snapshot ? `<section><h3>Results</h3>
         <div class="shop-line"><span class="shop-quiet">${esc(queryText)}</span>
-          ${snapshot.local?"":snapshot.searches?snapshot.searches.map(x=>`<a class="shop-link" href="${safeLink(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.label)} · ${esc(x.count)}</a>`).join(""):`<a class="shop-link" href="${safeLink(snapshot.link)}" target="_blank" rel="noopener noreferrer">Open results on trade</a>`}</div>
+          ${snapshot.local||demo?"":snapshot.searches?snapshot.searches.map(x=>`<a class="shop-link" href="${safeLink(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.label)} · ${esc(x.count)}</a>`).join(""):`<a class="shop-link" href="${safeLink(snapshot.link)}" target="_blank" rel="noopener noreferrer">Open results on trade</a>`}</div>
         ${rankingHTML(snapshot)}
         <div class="shop-rows">${resultRowsHTML(snapshot)}</div>
       </section>` : ""}
@@ -359,7 +375,7 @@
     const result = await window.api("/api/trade",payload);
     ranking = null;
     state.snapshot = {...result, payload, rows:result.rows.map(row=>({...row,league:payload.league}))};
-    notice = result.rows.length ? "Market snapshot saved locally." : "No listings found for this search.";
+    notice = result.rows.length ? "Results saved locally." : demo ? "Choose Demo league, Ring 1, Lowest price and 2 Exalted. Clear additional filters." : "No listings found for this search.";
     save();
     if (result.rows.length && typeof window.rankGear === "function") await runRanking();
   }
@@ -459,13 +475,14 @@
       busy = false;window.gearBusy?.(false);save();render();
     }
   }
-  window.renderShop = (el,currentBuild,characterBuild,{liveTrade:enabled,id}) => {
+  window.renderShop = (el,currentBuild,characterBuild,{liveTrade:enabled,demoTrade,id}) => {
     installStyles();
     liveTrade=enabled;
-    const key="poe2.gear."+id;
+    demo=demoTrade===true;
+    const key=(demo?"poe2.demo.gear.":"poe2.gear.")+id;
     if(storageKey!==key){
       storageKey=key; project=false; ranking=null; notice=""; localText=""; localSlot="";
-      state={...defaults,wishlist:[]};
+      state={...defaults,...(demo?demoDefaults:{}),wishlist:[]};
       try{Object.assign(state,JSON.parse(localStorage.getItem(key)||"{}"))}catch{}
       if(!liveTrade)state.snapshot=null;
     }
